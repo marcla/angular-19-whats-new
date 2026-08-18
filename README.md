@@ -1,6 +1,20 @@
-# Angular19WhatsNew
+# Angular 19 — What's New
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.0-next.1.
+Progetto playground del corso **"Angular 19 — What's New"**, che accompagna le slide illustrando le principali novità di Angular 19: Signals avanzati, `linkedSignal`, `resource()`, Incremental Hydration, e molto altro.
+
+## Struttura del progetto
+
+```
+projects/
+└── playground-signal/   ← app Angular con gli esempi del corso
+slides.org               ← slide del corso (formato Org-mode)
+.planning/               ← piano di revisione e istruzioni per gli agenti
+.github/agents/          ← definizione degli agenti AI per la manutenzione
+```
+
+> Per dettagli sul sistema di agenti AI usato per mantenere il corso, vedi [`.docs/agents.md`](.docs/agents.md).
+
+---
 
 ## Development server
 
