@@ -5,11 +5,13 @@
 * Componenti Standalone
 
 - [[https://angular.dev/guide/components#using-components][Guida ufficiale Angular]]
-# - [[][Playground]]
+# - [[][Playground]] TODO: creare esempio in projects/playground-signal (feature "standalone-components")
 
 In Angular 16 è stata introdotta una nuova tipologia di componenti, le *standalone components*, che offrono un modo più semplice e modulare di sviluppare le applicazioni.
 La principale differenza rispetto ai componenti tradizionali è che non necessitano di essere dichiarati all'interno di un modulo *NgModule*. Questo semplifica la struttura e il boilerplate del codice, rendendolo più leggibile e manutenibile.
 Un componente standalone dichiara le proprie dipendenze (componenti, direttive e pipe) direttamente tramite la proprietà ~imports~ del decoratore ~@Component~.
+
+*Nota:* a partire da *Angular 19*, ~standalone: true~ è il valore di default per componenti, direttive e pipe: non è più necessario dichiararlo esplicitamente nel decoratore (rimane comunque possibile impostare ~standalone: false~ per i casi in cui si voglia continuare a usare i moduli NgModule).
 
 *Vantaggi*
 
@@ -221,7 +223,33 @@ Con i componenti standalone, questo approccio cambia.
 
 *Configurazione di servizi essenziali (HttpClient e Routing):*
 
-- *HttpClient:* Per configurare ~HttpClient~, utilizza la funzione ~provideHttpClient()~ all'interno dell'array ~providers~ del metodo ~bootstrapApplication()~ (nel tuo file ~main.ts~):
+*Nota:* dallo scaffolding introdotto in *Angular 17*, i provider applicativi vengono tipicamente definiti in un file dedicato ~app.config.ts~ (tramite ~ApplicationConfig~) invece che direttamente in ~main.ts~. ~app.config.ts~ viene poi importato e passato a ~bootstrapApplication()~ in ~main.ts~, mantenendo quest'ultimo più snello.
+
+#+BEGIN_SRC typescript
+// app.config.ts
+import { ApplicationConfig } from '@angular/core';
+import { provideHttpClient } from '@angular/common/http';
+import { provideRouter } from '@angular/router';
+import { routes } from './app.routes';
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideHttpClient(/* ... */),
+    provideRouter(routes, /* ... */),
+  ],
+};
+#+END_SRC
+
+#+BEGIN_SRC typescript
+// main.ts
+import { bootstrapApplication } from '@angular/platform-browser';
+import { AppComponent } from './app/app.component';
+import { appConfig } from './app/app.config';
+
+bootstrapApplication(AppComponent, appConfig);
+#+END_SRC
+
+- *HttpClient:* Per configurare ~HttpClient~, utilizza la funzione ~provideHttpClient()~ all'interno dell'array ~providers~ del metodo ~bootstrapApplication()~ (nel tuo file ~main.ts~, o in ~app.config.ts~ se adotti l'approccio moderno):
   #+BEGIN_SRC typescript
   import { bootstrapApplication } from '@angular/platform-browser';
   import { AppComponent } from './app/app.component';
@@ -637,7 +665,7 @@ export class TimerComponent {
 * Content Projection con <ng-content>
 
 - [[https://angular.dev/guide/components/content-projection][Guida ufficiale Angular]]
-# - [[][Playground]]
+# - [[][Playground]] TODO: creare esempio in projects/playground-signal (feature "content-projection")
 
 ** Introduzione
 
@@ -803,7 +831,7 @@ senza renderli immediatamente visibili. Questo è utile per migliorare l'esperie
 * Variabili nei Template con @let (Angular 18)
 
 - [[https://angular.dev/guide/templates/variables#using-let][Guida ufficiale Angular]]
-# - [[][Playground]]
+# - [[][Playground]] TODO: creare esempio in projects/playground-signal (feature "let-syntax")
 
 ** Introduzione
 
@@ -857,9 +885,11 @@ La sintassi ~@let~ permette di definire una variabile all'interno di un blocco d
 
 - [[https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals][MDN]]
 # - [[TODO][Guida ufficiale Angular]]
-# - [[][Playground]]
+# - [[][Playground]] TODO: creare esempio in projects/playground-signal (feature "template-literals")
 
 Dalla versione *Angular 19* è possibile utilizzare l'interpolazione delle stringhe tramite backtick all'interno del template del componente.
+
+*Nota:* questa feature è stata introdotta nello specifico in *Angular 19.2* ed è attualmente in *developer preview*: l'API potrebbe subire modifiche prima di diventare stabile. Pur rientrando nel range di versioni coperto dal corso (16→19), va considerata sperimentale.
 
 ** Esempio di base
 
@@ -869,7 +899,7 @@ Dalla versione *Angular 19* è possibile utilizzare l'interpolazione delle strin
   template: `
     <ul
       [attr.title]="user.name + ' ' + user.lastname"
-      title="{{ user.name }} + "" + {{ user.lastname }}"
+      title="{{ user.name }} {{ user.lastname }}"
     >
       <li>{{ user.name }}</li>
       <li>{{ user.lastname }}</li>
@@ -1163,7 +1193,7 @@ La transizione da ~@Input()~ a ~input()~ e da ~@Output()~ a ~output()~ rappresen
 * Two-Way Binding con Model Inputs (Novità dalla v17)
 
 - [[https://angular.dev/guide/templates/two-way-binding][Guida ufficiale Angular]]
-# - [[][Playground]]
+# - [[][Playground]] TODO: creare esempio in projects/playground-signal (feature "model-inputs")
 
 ** Introduzione
 Angular 17 introduce una nuova funzionalità chiamata *Model Inputs*, che semplifica il two-way binding senza dover utilizzare la sintassi ~[(ngModel)]~. Questa funzionalità è particolarmente utile per sincronizzare lo stato tra un componente padre e un componente figlio in modo più intuitivo e integrato con i Signal.
@@ -1269,7 +1299,7 @@ I Model Inputs rappresentano un'evoluzione del two-way binding in Angular, rende
 * View Queries (ViewChild / ViewChildren)
 
 - [[https://angular.dev/guide/components/queries][Guida ufficiale Angular]]
-# - [[][Playground]]
+- [[http://localhost:4200/view-queries][Playground]]
 
 ** Introduzione
 Le *view queries* permettono di accedere a elementi del DOM o a componenti/direttive all'interno del template di un componente. Angular fornisce due approcci per questo scopo: i decoratori ~@ViewChild~ e ~@ViewChildren~, e l'uso dei ~Signal Queries~ introdotti di recente.
@@ -1496,7 +1526,7 @@ const taxRate = signal(0.2);
 
 // Linked Signal che calcola il prezzo totale includendo le tasse
 const totalPrice = linkedSignal({
-  source: () => ({ price: this.basePrice, tax: this.taxRate }),
+  source: () => ({ price: basePrice(), tax: taxRate() }),
   computation: (source, previous) => source.price * (1 + source.tax)
 });
 
@@ -1610,7 +1640,7 @@ Un `ResourceRef` espone:
 - `.state()` – restituisce lo stato corrente della risorsa (`'pending' | 'ready' | 'errored'`)
 - `.error()` – se presente, restituisce l’oggetto errore
 - `.track()` – si usa per attivare il tracciamento reattivo
-- `.replay()` – forza il ricaricamento della risorsa
+- `.reload()` – forza il ricaricamento della risorsa
 - `.ready` – alias per `state() === 'ready'`
 
 *** Esempio
@@ -1629,45 +1659,15 @@ effect(() => {
 
 **Quando usare quale funzione**
 
+Anche `resource()` può essere reattiva: se al posto di un `loader` senza dipendenze si fornisce un `request` signal (o una funzione che legge altri Signal), la risorsa viene ricaricata automaticamente ogni volta che il valore osservato cambia. Senza un `request` reattivo, invece, `resource()` esegue il caricamento una sola volta (tipicamente all'avvio).
+
 #+CAPTION: Tabella di confronto tra resource, rxResource e httpResource
 | Funzione        | Input principale       | Tipologia dati     | Reattività | Use-case ideale                             |
 |-----------------+------------------------+---------------------+------------+----------------------------------------------|
-| `resource()`     | Funzione asincrona      | Promise              | No         | Dati statici, fetch semplice all’avvio       |
+| `resource()`     | Funzione asincrona      | Promise              | Sì, se si usa un `request` signal; altrimenti caricamento singolo | Dati statici o dipendenti da Signal con fetch basato su Promise |
 | `rxResource()`   | Signal + loader (Obs)   | Observable           | Sì         | Chiamate dipendenti da Signal dinamici       |
 | `httpResource()` | Signal + url/template   | Observable (HTTP)    | Sì         | REST API in Angular con parametri dinamici   |
 
 **Conclusione**
 
 Queste API rappresentano un passo importante nella semplificazione della gestione del caricamento dei dati in Angular moderno. Combinate con `@defer`, permettono di ottenere interfacce utente reattive, fluide e ottimizzate, scritte in modo dichiarativo e idiomatico.
-
-#+BEGIN_COMMENT
- -----
-
-* Signal Form (Novità dalla v18)
-
-** Introduzione
-I *Signal Form* sono una nuova funzionalità introdotta in Angular 18 che permette di gestire i form in modo reattivo utilizzando i Signal. Questo approccio è più semplice e performante rispetto ai form reattivi tradizionali.
-
-** Utilizzo di Signal Form
-Per creare un Signal Form, si utilizza la funzione ~signalForm~, che restituisce un oggetto reattivo per gestire lo stato del form.
-
-*** Esempio di Signal Form
-#+begin_src typescript
-import { signalForm } from '@angular/forms';
-
-const form = signalForm({
-  name: '',
-  email: '',
-});
-
-form.valueChanges.subscribe((value) => {
-  console.log('Form value changed:', value);
-});
-
-form.setValue({ name: 'John', email: 'john@example.com' });
-#+end_src
-
-** Conclusione
-I Signal Form offrono un approccio moderno e reattivo per gestire i form in Angular, migliorando le prestazioni e la semplicità del codice.
-
-#+END_COMMENT

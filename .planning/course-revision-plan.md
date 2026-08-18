@@ -12,10 +12,10 @@ Segna ogni step come `[x]` quando completato.
 
 Errori di codice, API errate o esempi mal formati.
 
-- [ ] **1.1** — *Linked Signal*: correggere l'esempio di `linkedSignal` che usa `this.basePrice` / `this.taxRate` dentro una funzione standalone (il `this` non ha contesto valido lì).
-- [ ] **1.2** — *resource / rxResource / httpResource*: sostituire `.replay()` con `.reload()`, che è il nome corretto nell'API ufficiale di `ResourceRef`.
-- [ ] **1.3** — *Template literals*: correggere il primo snippet della sezione (il blocco "prima") che contiene la sintassi malformata `title="{{ user.name }} + "" + {{ user.lastname }}"`.
-- [ ] **1.4** — *resource / rxResource / httpResource*: riformulare la colonna "Reattività" nella tabella di confronto — `resource()` è reattiva se si usa un `request` signal, la distinzione va spiegata più accuratamente.
+- [x] **1.1** — *Linked Signal*: correggere l'esempio di `linkedSignal` che usa `this.basePrice` / `this.taxRate` dentro una funzione standalone (il `this` non ha contesto valido lì).
+- [x] **1.2** — *resource / rxResource / httpResource*: sostituire `.replay()` con `.reload()`, che è il nome corretto nell'API ufficiale di `ResourceRef`.
+- [x] **1.3** — *Template literals*: correggere il primo snippet della sezione (il blocco "prima") che contiene la sintassi malformata `title="{{ user.name }} + "" + {{ user.lastname }}"`.
+- [x] **1.4** — *resource / rxResource / httpResource*: riformulare la colonna "Reattività" nella tabella di confronto — `resource()` è reattiva se si usa un `request` signal, la distinzione va spiegata più accuratamente.
 
 ---
 
@@ -23,12 +23,12 @@ Errori di codice, API errate o esempi mal formati.
 
 Sezioni corrette ma che mancano di aggiornamenti rispetto al range 16→19.
 
-- [ ] **2.1** — *Standalone Components*: aggiungere una nota che in Angular 19 `standalone: true` è il default e non va più dichiarato esplicitamente.
-- [ ] **2.2** — *Standalone Components (forRoot/forChild)*: aggiungere un riferimento a `app.config.ts` come alternativa moderna a `main.ts` per `bootstrapApplication` (pattern introdotto nello scaffolding dalla v17).
-- [ ] **2.3** — *Signal Form*: la sezione è commentata con `#+BEGIN_COMMENT`. Decidere se:
+- [x] **2.1** — *Standalone Components*: aggiungere una nota che in Angular 19 `standalone: true` è il default e non va più dichiarato esplicitamente.
+- [x] **2.2** — *Standalone Components (forRoot/forChild)*: aggiungere un riferimento a `app.config.ts` come alternativa moderna a `main.ts` per `bootstrapApplication` (pattern introdotto nello scaffolding dalla v17).
+- [x] **2.3** — *Signal Form*: la sezione è commentata con `#+BEGIN_COMMENT`. Decidere se:
   - rimuoverla del tutto (la feature non è stabile in 19.x), oppure
   - aggiungere una nota esplicita tipo "in lavorazione / non ancora stabile".
-- [ ] **2.4** — *Template literals*: verificare che la versione di riferimento (19.2) sia coerente con la copertura del corso (16→19) e aggiungere una nota se si tratta di una feature in preview/RC.
+- [x] **2.4** — *Template literals*: verificare che la versione di riferimento (19.2) sia coerente con la copertura del corso (16→19) e aggiungere una nota se si tratta di una feature in preview/RC.
 
 ---
 
@@ -36,12 +36,12 @@ Sezioni corrette ma che mancano di aggiornamenti rispetto al range 16→19.
 
 I seguenti playground sono commentati o assenti. Per ognuno verificare se esiste già un esempio nel progetto e aggiungere il link a `localhost:4200/<route>`, oppure lasciare il placeholder con una nota "TODO".
 
-- [ ] **3.1** — *Standalone Components*: link playground mancante.
-- [ ] **3.2** — *Content Projection (`<ng-content>`)* : link playground mancante.
-- [ ] **3.3** — *@let (Angular 18)*: link playground mancante.
-- [ ] **3.4** — *Template literals*: link playground mancante.
-- [ ] **3.5** — *View Queries (ViewChild / ViewChildren)*: link playground mancante.
-- [ ] **3.6** — *Two-Way Binding con Model Inputs*: link playground mancante.
+- [x] **3.1** — *Standalone Components*: link playground mancante.
+- [x] **3.2** — *Content Projection (`<ng-content>`)* : link playground mancante.
+- [x] **3.3** — *@let (Angular 18)*: link playground mancante.
+- [x] **3.4** — *Template literals*: link playground mancante.
+- [x] **3.5** — *View Queries (ViewChild / ViewChildren)*: link playground mancante.
+- [x] **3.6** — *Two-Way Binding con Model Inputs*: link playground mancante.
 
 ---
 
