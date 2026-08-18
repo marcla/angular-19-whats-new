@@ -1,4 +1,4 @@
-import { Component, ElementRef, ViewChild } from '@angular/core';
+import { afterRender, ChangeDetectionStrategy, Component, ElementRef, ViewChild } from '@angular/core';
 
 /**
  * - sostituire ngAfterViewChecked e il flag scrollToBottom con afterRender()
@@ -16,23 +16,19 @@ import { Component, ElementRef, ViewChild } from '@angular/core';
 
     <button (click)="aggiungiElemento()">Aggiungi elemento</button>
   `,
-  styles: ``,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LifecycleHooksComponent {
   @ViewChild('listContainer') listContainer!: ElementRef;
   items: string[] = [];
 
-  private scrollToBottom = false;
-
-  ngAfterViewChecked() {
-    if (this.scrollToBottom) {
-      this.listContainer.nativeElement.scrollTop = this.listContainer.nativeElement.scrollHeight;
-      this.scrollToBottom = false; // Reset flag
-    }
+  constructor() {
+    afterRender(() => {
+      this.listContainer.nativeElement.scrollTop = this.listContainer.nativeElement.scrollHeight; // Scorri in basso dopo l'aggiornamento del DOM
+    });
   }
 
   aggiungiElemento() {
     this.items.push(`Elemento ${this.items.length + 1}`);
-    this.scrollToBottom = true; // Impostiamo il flag per scorrere in basso
   }
 }
