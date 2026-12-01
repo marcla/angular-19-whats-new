@@ -1,73 +1,63 @@
-# Angular 19 — What's New
+# Angular — What's New (16.x → 19.x)
 
-Progetto playground del corso **"Angular 19 — What's New"**, che accompagna le slide illustrando le principali novità di Angular 19: Signals avanzati, `linkedSignal`, `resource()`, Incremental Hydration, e molto altro.
+Progetto playground del corso **"Angular what's new (16.x → 19.x)"**, rivolto a sviluppatori che migrano da versioni precedenti di Angular. Accompagna le slide illustrando le principali novità del framework fino alla versione 19.2:
+
+- componenti standalone, Directive Composition API, lazy loading dei componenti;
+- nuovi lifecycle hook (`afterRender`, `afterNextRender`) e `DestroyRef`;
+- content projection con contenuto di fallback, `@defer`, `@let`, template literals nei template;
+- Signal (`signal`, `computed`, `effect`, interop RxJS), `input()` / `output()`, `model()`;
+- signal queries (`viewChild`, `viewChildren`, `contentChild`, `contentChildren`);
+- `linkedSignal`, `resource()`, `rxResource()`, `httpResource()`.
 
 ## Struttura del progetto
 
 ```
 projects/
-└── playground-signal/   ← app Angular con gli esempi del corso
+└── playground-signal/   ← app Angular con gli esempi e gli esercizi del corso
 slides.org               ← slide del corso (formato Org-mode)
-.planning/               ← piano di revisione e istruzioni per gli agenti
+.planning/               ← piani di revisione del corso
+.docs/                   ← documentazione del sistema di agenti AI e del formato dei piani
 .github/agents/          ← definizione degli agenti AI per la manutenzione
 ```
 
 > Per dettagli sul sistema di agenti AI usato per mantenere il corso, vedi [`.docs/agents.md`](.docs/agents.md).
 
----
+## Branch
 
-## Development server
+| Branch      | Contenuto                                                                 |
+|-------------|---------------------------------------------------------------------------|
+| `main`      | slide, documentazione e codebase iniziale: il punto di partenza degli esercizi |
+| `solutions` | `main` + le soluzioni agli esercizi (solo modifiche sotto `projects/`)    |
 
-To start a local development server, run:
+`solutions` viene sempre ribasato su `main`: slide e documentazione si modificano solo su `main`.
 
-```bash
-ng serve
+## Esercizi
+
+Ogni pagina del playground corrisponde a una sezione delle slide (link "Playground" in `slides.org`). Gli esercizi sono descritti in un blocco di commento all'inizio del componente, ad esempio:
+
+```ts
+/**
+ * - provare ad utilizzare computed() per risolvere il problema
+ * - utilizzare linkedSignal(() => ...)
+ */
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Per confrontare il tuo lavoro con la soluzione:
 
 ```bash
-ng generate component component-name
+git diff main solutions -- projects/playground-signal/src/app/features/<feature>
+# oppure
+git checkout solutions
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Avvio
+
+Requisiti: Node.js `22.11.0` (vedi `.nvmrc`).
 
 ```bash
-ng generate --help
+npm ci
+npm start                                  # ng serve --project playground-signal
+npx ng build --configuration development   # build di verifica
 ```
 
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Apri `http://localhost:4200/`: il menu in alto elenca tutte le pagine del playground.

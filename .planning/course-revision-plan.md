@@ -723,7 +723,7 @@ procedura D16. Sotto-sezioni nell'ordine in cui compaiono in `slides.org`.
 
 Branch **`main`**. Da eseguire **dopo** la Fase 7.
 
-- [ ] **8.1** [TESTO] — *Tutto il documento*: sostituire il markup Markdown con quello Org.
+- [x] **8.1** [TESTO] — *Tutto il documento*: sostituire il markup Markdown con quello Org.
   - **Problema:** nel testo discorsivo e nelle tabelle compaiono backtick Markdown (`` `extends` ``,
     `` `Observable` ``, `` `set(value)` ``, tutta la sezione resource) al posto di `~codice~`.
   - **Azione:** fuori dai blocchi `#+BEGIN_SRC`, sostituisci `` `x` `` con `~x~`.
@@ -731,7 +731,7 @@ Branch **`main`**. Da eseguire **dopo** la Fase 7.
     `awk '/^[ ]*#\+BEGIN_SRC/{s=1} /^[ ]*#\+END_SRC/{s=0;next} !s && /`/' slides.org`
     non restituisce righe.
 
-- [ ] **8.2** [TESTO] — *resource... › struttura*: convertire gli pseudo-titoli in titoli Org.
+- [x] **8.2** [TESTO] — *resource... › struttura*: convertire gli pseudo-titoli in titoli Org.
   - **Problema:** `**resource()**`, `**rxResource()**`, `**httpResource()**`, `**Cos'è una ResourceRef**`
     e `**Quando usare quale funzione**` non sono titoli Org. Manca `** Introduzione` (D11).
   - **Azione:** trasformali in `** resource()`, `** rxResource()`, `** httpResource()`,
@@ -739,18 +739,18 @@ Branch **`main`**. Da eseguire **dopo** la Fase 7.
     aggiungi `** Introduzione` prima del paragrafo iniziale.
   - **Criterio di accettazione:** `grep -n '^\*\*[^ *]' slides.org` non restituisce righe.
 
-- [ ] **8.3** [TESTO] — *Tutto il documento*: uniformare i separatori.
+- [x] **8.3** [TESTO] — *Tutto il documento*: uniformare i separatori.
   - **Problema:** in "afterRender... › Confronto tra ngOnDestroy e DestroyRef" c'è un `---`
     isolato prima di "** Conclusione".
   - **Azione:** rimuovilo. Tra le sezioni di primo livello usa solo `-----`.
   - **Criterio di accettazione:** `grep -n -E '^-{3,}$' slides.org | grep -v -- '-----$'` non restituisce righe.
 
-- [ ] **8.4** [TESTO] — *Tutto il documento*: uniformare i delimitatori dei blocchi codice.
+- [x] **8.4** [TESTO] — *Tutto il documento*: uniformare i delimitatori dei blocchi codice.
   - **Problema:** 39 `#+BEGIN_SRC` contro 24 `#+begin_src`.
   - **Azione:** usa ovunque la forma maiuscola (`#+BEGIN_SRC`/`#+END_SRC`), come indicato in `course-text-editor`.
   - **Criterio di accettazione:** `grep -c -E '#\+(begin|end)_src' slides.org` restituisce 0.
 
-- [ ] **8.5** [TESTO] — *Sezioni senza "Guida ufficiale"*: aggiungere i link mancanti e allinearli a D14.
+- [x] **8.5** [TESTO] — *Sezioni senza "Guida ufficiale"*: aggiungere i link mancanti e allinearli a D14.
   - **Problema:** non hanno il link alla guida ufficiale *Signal*, *input() e output()*,
     *Content Queries*, *Linked Signal*, *resource...*.
   - **Azione:**
@@ -766,7 +766,7 @@ Branch **`main`**. Da eseguire **dopo** la Fase 7.
     elemento. Tutti gli URL rispondono 200:
     `grep -o 'https://v19.angular.dev[^]]*' slides.org | sort -u | xargs -n1 curl -s -o /dev/null -w '%{http_code} %{url_effective}\n'`.
 
-- [ ] **8.6** [TESTO] — *Tutte le tabelle*: uniformare formato e intestazioni.
+- [x] **8.6** [TESTO] — *Tutte le tabelle*: uniformare formato e intestazioni.
   - **Problema:**
     - le righe separatrici usano `|---|---|` (6 tabelle) oppure `|---+---|` (resource);
     - le colonne non sono allineate;
@@ -779,16 +779,16 @@ Branch **`main`**. Da eseguire **dopo** la Fase 7.
   - **Criterio di accettazione:** `grep -n -E '^\|-' slides.org | grep -v -E '^[0-9]+:\|[-+]+\|$'`
     non restituisce righe; le celle non terminano con `.`.
 
-- [ ] **8.7** [TESTO] — *Titoli di primo livello*: verifica finale del pattern D13.
+- [x] **8.7** [TESTO] — *Titoli di primo livello*: verifica finale del pattern D13.
   - **Azione:** confronta ogni riga `^\* ` con D13 e con le versioni corrette dalla Fase 7.
   - **Criterio di accettazione:** `grep -n '^\* ' slides.org` mostra 15 titoli, tutti conformi a D13.
 
-- [ ] **8.8** [TESTO] — *Tutto il documento*: verifica finale del registro (D12).
+- [x] **8.8** [TESTO] — *Tutto il documento*: verifica finale del registro (D12).
   - **Criterio di accettazione:**
     `grep -n -i -E "è possibile|si utilizz|utilizziamo|vogliamo|supponiamo|otteniamo|possiamo|abbiamo" slides.org`
     non restituisce righe.
 
-- [ ] **8.9** [MANUALE] — *README.md*: allineare la descrizione al contenuto reale.
+- [x] **8.9** [MANUALE] — *README.md*: allineare la descrizione al contenuto reale.
   - **Problema:**
     - il README cita la "Incremental Hydration", che il corso non tratta;
     - parla di "novità di Angular 19" mentre il corso copre 16→19;

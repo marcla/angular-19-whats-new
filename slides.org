@@ -4,7 +4,7 @@
 
 * Componenti Standalone (Novità dalla v14, stabile da v15)
 
-- [[https://angular.dev/guide/components#using-components][Guida ufficiale Angular]]
+- [[https://v19.angular.dev/guide/components#using-components][Guida ufficiale Angular]]
 # - [[][Playground]] TODO: creare esempio in projects/playground-signal (feature "standalone-components")
 
 Angular 14 ha introdotto in developer preview una nuova tipologia di componenti, le *standalone components*, diventate stabili con Angular 15: offrono un modo più semplice e modulare di sviluppare le applicazioni. Precede il range del corso (16→19), ma è inclusa come base per le sezioni successive.
@@ -285,7 +285,7 @@ I componenti standalone semplificano la struttura di un'applicazione Angular eli
 
 * Directive Composition API (hostDirectives) (Novità dalla v15)
 
-- [[https://angular.dev/guide/directives/directive-composition-api][Guida ufficiale Angular]]
+- [[https://v19.angular.dev/guide/directives/directive-composition-api][Guida ufficiale Angular]]
 - [[http://localhost:4200/directive-composition][Playground]]
 
 A partire da Angular 15, puoi comporre componenti e direttive in modo più modulare grazie alle *Directive Composition API*. Precede il range del corso (16→19), ma è inclusa come base per le sezioni successive.
@@ -324,19 +324,19 @@ export class LoadingButtonComponent {}
 
 ** Differenza tra hostDirectives ed ereditarietà classica
 
-L'uso di ~hostDirectives~ *non* fa ereditare i metodi della direttiva aggiunta, *a differenza di `extends`* nell'ereditarietà classica. Con ~extends~ la classe figlia eredita anche input, output e host binding dichiarati nella classe base; con ~hostDirectives~ input e output sono disponibili solo se li esponi esplicitamente.
+L'uso di ~hostDirectives~ *non* fa ereditare i metodi della direttiva aggiunta, *a differenza di ~extends~* nell'ereditarietà classica. Con ~extends~ la classe figlia eredita anche input, output e host binding dichiarati nella classe base; con ~hostDirectives~ input e output sono disponibili solo se li esponi esplicitamente.
 
-*Differenza tra `hostDirectives` ed `extends`*
-| *Caratteristica*             | *`extends` (Ereditarietà classica)* | *`hostDirectives`* |
-|------------------------------|----------------------------------|------------------|
-| *Eredita metodi e proprietà protette/private* | Sì | No |
-| *Eredita input/output* | Sì (ereditati dalla classe base) | Solo se esposti in ~inputs~/~outputs~ |
-| *Eredita metodi pubblici* | Sì | No |
-| *Supporta più "estensioni"* | No (solo una classe base) | Sì (può aggregare più direttive) |
+*Differenza tra ~hostDirectives~ ed ~extends~*
+| *Caratteristica*                              | *extends (Ereditarietà classica)* | *hostDirectives*                      |
+|-----------------------------------------------+-----------------------------------+---------------------------------------|
+| *Eredita metodi e proprietà protette/private* | Sì                                | No                                    |
+| *Eredita input/output*                        | Sì (ereditati dalla classe base)  | Solo se esposti in ~inputs~/~outputs~ |
+| *Eredita metodi pubblici*                     | Sì                                | No                                    |
+| *Supporta più "estensioni"*                   | No (solo una classe base)         | Sì (può aggregare più direttive)      |
 
 ** Cosa eredita hostDirectives?
 
-- *Solo ciò che è esplicitamente mappato negli `inputs` e `outputs`*
+- *Solo ciò che è esplicitamente mappato negli ~inputs~ e ~outputs~*
 - Il comportamento della direttiva (influisce sullo stesso host element)
 - *Non eredita metodi o proprietà pubbliche della direttiva inclusa*
 
@@ -434,7 +434,7 @@ Le ~hostDirectives~ favoriscono la composizione rispetto all'ereditarietà class
 
 * Lazy-loading Components (Novità dalla v14)
 
-- [[https://angular.dev/guide/components/programmatic-rendering#lazy-loading-components][Guida ufficiale Angular]]
+- [[https://v19.angular.dev/guide/components/programmatic-rendering#lazy-loading-components][Guida ufficiale Angular]]
 - [[http://localhost:4200/lazy-loading][Playground]]
 
 Grazie ai componenti standalone (v14), puoi *caricare dinamicamente un singolo componente in modo lazy* con ~import()~, senza dover caricare un intero NgModule. Precede il range del corso (16→19), ma è inclusa come base per le sezioni successive.
@@ -496,7 +496,7 @@ export class DashboardComponent {
 
 * afterRender, afterNextRender (Novità dalla v16.2, developer preview) e DestroyRef (Novità dalla v16)
 
-- [[https://angular.dev/guide/components/lifecycle#afterrender-and-afternextrender][Guida ufficiale Angular]]
+- [[https://v19.angular.dev/guide/components/lifecycle#afterrender-and-afternextrender][Guida ufficiale Angular]]
 - [[http://localhost:4200/lifecycle-hooks][Playground]]
 
 Con l’introduzione delle nuove versioni di Angular, sono stati aggiunti nuovi lifecycle hooks che migliorano la gestione del rendering e della distruzione dei componenti. In particolare:
@@ -550,16 +550,16 @@ export class DemoComponent {
 
 *Differenze con i precedenti lifecycle hooks*:
 
-| *Hook*                      | *Quando viene eseguito*                                                 | *Esegue il codice più volte?* |
-|-----------------------------|------------------------------------------------------------------------|-----------------------------|
-| *ngOnInit*                  | Dopo la creazione del componente, prima del primo rendering           | No                          |
-| *ngOnChanges*               | Ad ogni modifica degli input bindings                                 | Sì                          |
-| *ngAfterContentInit*        | Dopo che il contenuto proiettato (ng-content) è stato inizializzato   | No                          |
-| *ngAfterContentChecked*     | Dopo ogni change detection sul contenuto proiettato                   | Sì                          |
-| *ngAfterViewInit*           | Dopo che la view e i figli sono stati inizializzati                   | No                          |
-| *ngAfterViewChecked*        | Dopo ogni change detection della view                                | Sì                          |
-| *afterRender*               | Dopo ogni render dell'applicazione (solo nel browser)                 | Sì                          |
-| *afterNextRender*           | Una sola volta, al prossimo render dell'applicazione (solo nel browser) | No                        |
+| *Hook*                  | *Quando viene eseguito*                                                 | *Esegue il codice più volte?* |
+|-------------------------+-------------------------------------------------------------------------+-------------------------------|
+| *ngOnInit*              | Dopo la creazione del componente, prima del primo rendering             | No                            |
+| *ngOnChanges*           | Ad ogni modifica degli input bindings                                   | Sì                            |
+| *ngAfterContentInit*    | Dopo che il contenuto proiettato (ng-content) è stato inizializzato     | No                            |
+| *ngAfterContentChecked* | Dopo ogni change detection sul contenuto proiettato                     | Sì                            |
+| *ngAfterViewInit*       | Dopo che la view e i figli sono stati inizializzati                     | No                            |
+| *ngAfterViewChecked*    | Dopo ogni change detection della view                                   | Sì                            |
+| *afterRender*           | Dopo ogni render dell'applicazione (solo nel browser)                   | Sì                            |
+| *afterNextRender*       | Una sola volta, al prossimo render dell'applicazione (solo nel browser) | No                            |
 
 *Esempi di differenze*:
 
@@ -643,15 +643,14 @@ export class TimerComponent {
 
 *Confronto tra ngOnDestroy e DestroyRef*
 
-| *Caratteristica*                | *OnDestroy*     | *DestroyRef*      |
-|----------------------------------|----------------|-------------------|
-| *Richiede implementazione*      | Sì             | No               |
-| *Può essere usato nei servizi*  | Sì             | Sì               |
-| *Utilizzabile da funzioni di utilità* | No       | Sì               |
-| *Si integra con Dependency Injection* | No       | Sì               |
-| *Registra più callback*         | No             | Sì               |
+| *Caratteristica*                      | *OnDestroy* | *DestroyRef* |
+|---------------------------------------+-------------+--------------|
+| *Richiede implementazione*            | Sì          | No           |
+| *Può essere usato nei servizi*        | Sì          | Sì           |
+| *Utilizzabile da funzioni di utilità* | No          | Sì           |
+| *Si integra con Dependency Injection* | No          | Sì           |
+| *Registra più callback*               | No          | Sì           |
 
----
 
 ** Conclusione
 
@@ -670,7 +669,7 @@ export class TimerComponent {
 
 * Content Projection (<ng-content>) (fallback content dalla v18)
 
-- [[https://angular.dev/guide/components/content-projection][Guida ufficiale Angular]]
+- [[https://v19.angular.dev/guide/components/content-projection][Guida ufficiale Angular]]
 # - [[][Playground]] TODO: creare esempio in projects/playground-signal (feature "content-projection")
 
 ** Introduzione
@@ -718,7 +717,7 @@ La content projection permette di creare componenti "contenitore" flessibili e r
 
 * Deferred Loading (@defer) (Novità dalla v17, stabile da v18)
 
-- [[https://angular.dev/guide/templates/defer][Guida ufficiale Angular]]
+- [[https://v19.angular.dev/guide/templates/defer][Guida ufficiale Angular]]
 - [[http://localhost:4200/deferred][Playground]]
 
 ** Introduzione
@@ -845,7 +844,7 @@ senza renderli immediatamente visibili. Questo è utile per migliorare l'esperie
 
 * Variabili nei Template (@let) (Novità dalla v18.1, stabile da v19)
 
-- [[https://angular.dev/guide/templates/variables#using-let][Guida ufficiale Angular]]
+- [[https://v19.angular.dev/guide/templates/variables#using-let][Guida ufficiale Angular]]
 # - [[][Playground]] TODO: creare esempio in projects/playground-signal (feature "let-syntax")
 
 ** Introduzione
@@ -946,6 +945,7 @@ I template literals semplificano l'interpolazione di stringhe complesse direttam
 
 * Signal (Novità dalla v16, stabile da v17)
 
+- [[https://v19.angular.dev/guide/signals][Guida ufficiale Angular]]
 - [[http://localhost:4200/signal][Playground]]
 
 ** Introduzione ai Signal
@@ -988,10 +988,10 @@ export class CounterComponent {
 
 I Signal offrono due metodi principali per modificarne il valore:
 
-| *Metodo*       | *Descrizione*                                           |
-|---------------|---------------------------------------------------------|
-| `set(value)`  | Imposta direttamente il valore                          |
-| `update(fn)`  | Modifica il valore in base allo stato corrente          |
+| *Metodo*     | *Descrizione*                                  |
+|--------------+------------------------------------------------|
+| ~set(value)~ | Imposta direttamente il valore                 |
+| ~update(fn)~ | Modifica il valore in base allo stato corrente |
 
 ** Signal e Computed Values
 I Signal possono essere combinati con *computed values* per creare valori derivati che si aggiornano automaticamente quando i Signal di cui dipendono cambiano.
@@ -1122,6 +1122,8 @@ I Signal rappresentano un'evoluzione significativa nella gestione dello stato in
 
 * input() e output(): la nuova sintassi per Input e Output (Novità dalla v17, stabile da v19)
 
+- [[https://v19.angular.dev/guide/components/inputs][Guida ufficiale Angular (input)]]
+- [[https://v19.angular.dev/guide/components/outputs][Guida ufficiale Angular (output)]]
 - [[http://localhost:4200/input-signal][Playground]]
 
 ** Introduzione
@@ -1131,7 +1133,7 @@ In Angular, la comunicazione tra componenti è tradizionalmente gestita attraver
 Prima di Angular 17, gli input venivano dichiarati utilizzando il decoratore ~@Input~ e gli output con il decoratore ~@Output~. Questo approccio è ancora valido, ma è meno integrato con il sistema reattivo di Angular basato sui Signal.
 
 *** Esempio di @Input() e @Output()
-#+begin_src typescript
+#+BEGIN_SRC typescript
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 
 @Component({
@@ -1145,7 +1147,7 @@ export class ChildComponent {
   @Input() message: string = ''; // Input tradizionale
   @Output() notify = new EventEmitter<void>(); // Output tradizionale
 }
-#+end_src
+#+END_SRC
 
 *** Limitazioni di @Input() e @Output()
 - *Stato derivato macchinoso:* quando un ~@Input~ cambia, il template si aggiorna con la normale change detection, ma per calcolare valori *derivati* dall'input devi ricorrere a ~ngOnChanges~ o a un setter. Con ~input()~ basta un ~computed()~.
@@ -1155,7 +1157,7 @@ export class ChildComponent {
 A partire da Angular 17, puoi utilizzare la funzione ~input()~ per dichiarare input reattivi basati sui Signal (restituisce un ~InputSignal~) e la funzione ~output()~ per semplificare l'emissione di eventi. Quest'ultima non è basata sui Signal: restituisce un ~OutputEmitterRef~, una nuova API più semplice rispetto a ~EventEmitter~ ma che non si integra direttamente con il sistema reattivo dei Signal. Queste API sono state introdotte in developer preview e sono diventate stabili solo a partire da Angular 19.
 
 *** Esempio di input() e output()
-#+begin_src typescript
+#+BEGIN_SRC typescript
 import { Component, input, output } from '@angular/core';
 
 @Component({
@@ -1169,7 +1171,7 @@ export class ChildComponent {
   message = input<string>(''); // Input basato su Signal
   notify = output<void>(); // Output semplificato
 }
-#+end_src
+#+END_SRC
 
 *** Vantaggi di input() e output()
 - *Reattività integrata:* Gli input basati su Signal sono reattivi di default. Ogni cambiamento nel valore dell'input viene propagato automaticamente al componente.
@@ -1185,7 +1187,7 @@ export class ChildComponent {
 La proprietà ~required~ permette di dichiarare che un input è obbligatorio. Se il valore non viene fornito, Angular genererà un errore in fase di compilazione.
 
 *** Esempio di input() con required
-#+begin_src typescript
+#+BEGIN_SRC typescript
 import { Component, input } from '@angular/core';
 
 @Component({
@@ -1195,14 +1197,14 @@ import { Component, input } from '@angular/core';
 export class ChildComponent {
   message = input.required<string>(); // Input obbligatorio
 }
-#+end_src
+#+END_SRC
 
 *** transform
 
 La proprietà ~transform~ permette di applicare una trasformazione al valore dell'input prima che venga utilizzato nel componente. Questo è utile per convertire o validare i dati in ingresso.
 
 *** Esempio di input() con transform
-#+begin_src typescript
+#+BEGIN_SRC typescript
 import { Component, input } from '@angular/core';
 
 @Component({
@@ -1214,26 +1216,26 @@ export class ChildComponent {
     transform: (value: string | null) => value?.toUpperCase() ?? 'DEFAULT', // Trasforma il valore in maiuscolo
   });
 }
-#+end_src
+#+END_SRC
 
 ** Confronto tra @Input()/@Output() e input()/output()
 
-| *Caratteristica*             | *@Input()*      | *input()*        |
-|------------------------------|--------------------------|--------------------------|
-| *Reattività*                 | No                       | Sì                       |
-| *Sintassi*                   | Decoratori               | Funzioni                 |
-| *Integrazione con Signal*    | No                       | Sì                       |
-| *Stato derivato*             | ~ngOnChanges~/setter     | ~computed()~             |
-| *Proprietà avanzate*         | No                       | Sì (~required~, ~transform~)  |
+| *Caratteristica*          | *@Input()*           | *input()*                    |
+|---------------------------+----------------------+------------------------------|
+| *Reattività*              | No                   | Sì                           |
+| *Sintassi*                | Decoratori           | Funzioni                     |
+| *Integrazione con Signal* | No                   | Sì                           |
+| *Stato derivato*          | ~ngOnChanges~/setter | ~computed()~                 |
+| *Proprietà avanzate*      | No                   | Sì (~required~, ~transform~) |
 
-| *Caratteristica*             | *@Output()*      | *output()*        |
-|------------------------------|--------------------------|--------------------------|
-| *Reattività*                 | No                       | No                       |
-| *Sintassi*                   | Decoratori               | Funzioni                 |
-| *Integrazione con Signal*    | No                       | No                       |
-| *Output semplificati*        | No, usa EventEmitter     | Sì, ~output()~ gestisce l'evento |
-| *Alias*                      | Sì                       | Sì                       |
-| *Interop RxJS*               | —                        | ~outputFromObservable~, ~outputToObservable~ |
+| *Caratteristica*          | *@Output()*          | *output()*                                   |
+|---------------------------+----------------------+----------------------------------------------|
+| *Reattività*              | No                   | No                                           |
+| *Sintassi*                | Decoratori           | Funzioni                                     |
+| *Integrazione con Signal* | No                   | No                                           |
+| *Output semplificati*     | No, usa EventEmitter | Sì, ~output()~ gestisce l'evento             |
+| *Alias*                   | Sì                   | Sì                                           |
+| *Interop RxJS*            | —                    | ~outputFromObservable~, ~outputToObservable~ |
 
 ** Conclusione
 La transizione da ~@Input()~ a ~input()~ e da ~@Output()~ a ~output()~ rappresenta un'evoluzione significativa nella gestione della comunicazione tra componenti in Angular. Gli input basati su Signal offrono maggiore reattività, una sintassi più semplice, la possibilità di derivare stato con ~computed()~ e nuove proprietà avanzate come ~required~ e ~transform~. Allo stesso modo, la funzione ~output()~ semplifica la gestione degli eventi eliminando la necessità di utilizzare ~EventEmitter~, rendendo il codice più pulito e conciso.
@@ -1242,7 +1244,7 @@ La transizione da ~@Input()~ a ~input()~ e da ~@Output()~ a ~output()~ rappresen
 
 * Two-Way Binding (Model Inputs) (Novità dalla v17.2, stabile da v19)
 
-- [[https://angular.dev/guide/templates/two-way-binding][Guida ufficiale Angular]]
+- [[https://v19.angular.dev/guide/templates/two-way-binding][Guida ufficiale Angular]]
 # - [[][Playground]] TODO: creare esempio in projects/playground-signal (feature "model-inputs")
 
 ** Introduzione
@@ -1256,7 +1258,7 @@ Per utilizzare i Model Inputs, ti basta definire una proprietà con la funzione 
 Prima di Angular 17, il two-way binding richiedeva l’utilizzo di ~@Input()~ e ~@Output()~. Il nuovo approccio semplifica notevolmente il codice.
 
 *** Vecchio approccio con ~@Input()~ e ~@Output()~
-#+begin_src typescript
+#+BEGIN_SRC typescript
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 
 @Component({
@@ -1273,10 +1275,10 @@ export class CounterComponent {
   @Input() count: number = 0;
   @Output() countChange = new EventEmitter<number>();
 }
-#+end_src
+#+END_SRC
 
 *** Nuovo approccio con ~model()~
-#+begin_src typescript
+#+BEGIN_SRC typescript
 import { Component, model } from '@angular/core';
 
 @Component({
@@ -1292,12 +1294,12 @@ import { Component, model } from '@angular/core';
 export class CounterComponent {
   count = model<number>(0);
 }
-#+end_src
+#+END_SRC
 
 ** Esempio di Counter con Model Input
 
 *** Componente Padre (ParentComponent)
-#+begin_src typescript
+#+BEGIN_SRC typescript
 import { Component } from '@angular/core';
 
 @Component({
@@ -1310,10 +1312,10 @@ import { Component } from '@angular/core';
 export class ParentComponent {
   parentCount = 0;
 }
-#+end_src
+#+END_SRC
 
 *** Componente Figlio (ChildComponent)
-#+begin_src typescript
+#+BEGIN_SRC typescript
 import { Component, model } from '@angular/core';
 
 @Component({
@@ -1333,7 +1335,7 @@ export class CounterComponent {
     this.count.update(currentCount => currentCount + amount);
   }
 }
-#+end_src
+#+END_SRC
 
 ** Vantaggi
 - *Sintassi semplificata:* Elimina la necessità di utilizzare ~@Input()~ e ~@Output()~ per il two-way binding.
@@ -1346,9 +1348,9 @@ I Model Inputs rappresentano un'evoluzione del two-way binding in Angular, rende
 
 -----
 
-* View Queries (ViewChild / ViewChildren e Signal Queries dalla v17.2, stabili da v19)
+* View Queries (viewChild / viewChildren) (Novità dalla v17.2, stabile da v19)
 
-- [[https://angular.dev/guide/components/queries][Guida ufficiale Angular]]
+- [[https://v19.angular.dev/guide/components/queries][Guida ufficiale Angular]]
 - [[http://localhost:4200/view-queries][Playground]]
 
 ** Introduzione
@@ -1358,7 +1360,7 @@ Le *view queries* permettono di accedere a elementi del DOM o a componenti/diret
 Il decoratore ~@ViewChild~ permette di ottenere un riferimento a un singolo elemento, componente o direttiva nel template.
 
 *** Esempio di ViewChild con Decoratori
-#+begin_src typescript
+#+BEGIN_SRC typescript
 import { Component, ViewChild, AfterViewInit } from '@angular/core';
 import { ChildComponent } from './child.component';
 
@@ -1376,10 +1378,10 @@ export class ParentComponent implements AfterViewInit {
     console.log(this.childComponent); // Accesso al componente figlio
   }
 }
-#+end_src
+#+END_SRC
 
 *** Esempio di ViewChild con Signals
-#+begin_src typescript
+#+BEGIN_SRC typescript
 import { Component, computed, viewChild } from '@angular/core';
 import { ChildComponent } from './child.component';
 
@@ -1402,13 +1404,13 @@ export class ParentComponent {
     console.log(this.childComponent()); // undefined
   }
 }
-#+end_src
+#+END_SRC
 
 ** ViewChildren
 Il decoratore ~@ViewChildren~ permette di ottenere un riferimento a più elementi, componenti o direttive nel template.
 
 *** Esempio di ViewChildren con Decoratori
-#+begin_src typescript
+#+BEGIN_SRC typescript
 import { Component, ViewChildren, QueryList, AfterViewInit } from '@angular/core';
 import { ChildComponent } from './child.component';
 
@@ -1429,10 +1431,10 @@ export class ParentComponent implements AfterViewInit {
     });
   }
 }
-#+end_src
+#+END_SRC
 
 *** Esempio di ViewChildren con Signals
-#+begin_src typescript
+#+BEGIN_SRC typescript
 import { Component, computed, viewChildren } from '@angular/core';
 import { ChildComponent } from './child.component';
 
@@ -1451,7 +1453,7 @@ export class ParentComponent {
   // Si aggiorna automaticamente se i figli cambiano (es. dentro un @for o un @if)
   childCount = computed(() => this.childComponents().length);
 }
-#+end_src
+#+END_SRC
 
 ** Differenze e Vantaggi
 
@@ -1464,8 +1466,9 @@ I ~Signal Queries~ rappresentano un'evoluzione che semplifica il codice e introd
 
 -----
 
-* Content Queries (ContentChild / ContentChildren e Signal Queries dalla v17.2, stabili da v19)
+* Content Queries (contentChild / contentChildren) (Novità dalla v17.2, stabile da v19)
 
+- [[https://v19.angular.dev/guide/components/queries#content-queries][Guida ufficiale Angular]]
 # - [[][Playground]] TODO: creare esempio in projects/playground-signal (feature "content-queries")
 
 ** Introduzione
@@ -1475,7 +1478,7 @@ Le *content queries* permettono di accedere a elementi o componenti proiettati a
 Il decoratore ~@ContentChild~ permette di ottenere un riferimento a un singolo elemento o componente proiettato.
 
 *** Esempio di ContentChild con Decoratori
-#+begin_src typescript
+#+BEGIN_SRC typescript
 import { Component, ContentChild, AfterContentInit, ElementRef } from '@angular/core';
 
 @Component({
@@ -1491,10 +1494,10 @@ export class ParentComponent implements AfterContentInit {
     console.log(this.projectedElement); // Accesso all'elemento proiettato
   }
 }
-#+end_src
+#+END_SRC
 
 *** Esempio di ContentChild con Signals
-#+begin_src typescript
+#+BEGIN_SRC typescript
 import { Component, contentChild, ElementRef } from '@angular/core';
 
 @Component({
@@ -1515,13 +1518,13 @@ export class ParentComponent {
     console.log(this.projectedElement()); // Accesso all'elemento proiettato
   }
 }
-#+end_src
+#+END_SRC
 
 ** ContentChildren
 Il decoratore ~@ContentChildren~ permette di ottenere un riferimento a più elementi o componenti proiettati.
 
 *** Esempio di ContentChildren con Decoratori
-#+begin_src typescript
+#+BEGIN_SRC typescript
 import { Component, ContentChildren, QueryList, AfterContentInit } from '@angular/core';
 import { ChildComponent } from './child.component';
 
@@ -1540,10 +1543,10 @@ export class ParentComponent implements AfterContentInit {
     });
   }
 }
-#+end_src
+#+END_SRC
 
 *** Esempio di ContentChildren con Signals
-#+begin_src typescript
+#+BEGIN_SRC typescript
 import { Component, contentChildren } from '@angular/core';
 import { ChildComponent } from './child.component';
 
@@ -1560,7 +1563,7 @@ export class ParentComponent {
   // Anche i componenti annidati dentro altri elementi proiettati
   allProjectedComponents = contentChildren(ChildComponent, { descendants: true });
 }
-#+end_src
+#+END_SRC
 
 ** Differenze e Vantaggi
 
@@ -1674,7 +1677,7 @@ I *Linked Signal* semplificano la gestione di stati derivati che devono restare 
 * resource(), rxResource() (Novità dalla v19, experimental) e httpResource() (Novità dalla v19.2, experimental)
 
 - [[https://v19.angular.dev/guide/signals/resource][Guida ufficiale Angular (resource)]]
-- [[https://v19.angular.dev/guide/http/http-resource][Guida ufficiale Angular (httpResource)]]
+- [[https://v19.angular.dev/api/common/http/httpResource][API ufficiale Angular (httpResource)]]
 - [[http://localhost:4200/http-resource][Playground]]
 
 ** Introduzione
@@ -1805,11 +1808,11 @@ export class UserComponent {
 
 Tutte e tre le funzioni sono reattive: ~resource()~ e ~rxResource()~ tramite ~request~, ~httpResource()~ tramite i Signal letti nella funzione che costruisce l'URL. Senza un ~request~, ~resource()~ e ~rxResource()~ eseguono il caricamento una sola volta.
 
-| *Funzione*       | *Loader restituisce*      | *Reattività*                      | *Import*                    | *Use-case ideale*                                   |
-|------------------+---------------------------+-----------------------------------+-----------------------------+-----------------------------------------------------|
-| ~resource()~     | ~Promise~                 | Tramite ~request~                 | ~@angular/core~             | Caricamenti basati su ~fetch~ o altre API a Promise |
-| ~rxResource()~   | ~Observable~              | Tramite ~request~                 | ~@angular/core/rxjs-interop~ | Servizi esistenti che restituiscono Observable     |
-| ~httpResource()~ | — (usa ~HttpClient~)      | Signal letti nella funzione URL   | ~@angular/common/http~      | Chiamate REST con ~HttpClient~ e interceptor        |
+| *Funzione*       | *Loader restituisce* | *Reattività*                    | *Import*                     | *Use-case ideale*                                   |
+|------------------+----------------------+---------------------------------+------------------------------+-----------------------------------------------------|
+| ~resource()~     | ~Promise~            | Tramite ~request~               | ~@angular/core~              | Caricamenti basati su ~fetch~ o altre API a Promise |
+| ~rxResource()~   | ~Observable~         | Tramite ~request~               | ~@angular/core/rxjs-interop~ | Servizi esistenti che restituiscono Observable      |
+| ~httpResource()~ | — (usa ~HttpClient~) | Signal letti nella funzione URL | ~@angular/common/http~       | Chiamate REST con ~HttpClient~ e interceptor        |
 
 ** Conclusione
 
