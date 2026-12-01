@@ -65,6 +65,28 @@ delle fasi 6–11.
 
 ---
 
+## Esito (2026-12-01)
+
+Tutte le fasi 6–11 sono state eseguite. Note rispetto a quanto pianificato:
+
+- **7.8.1:** la guida v19 (`v19.angular.dev/guide/templates/expression-syntax`) elenca i template
+  string tra i letterali supportati, senza etichette di stabilità. La nota "developer preview" è
+  stata rimossa. Il post ufficiale della 19.2 non era leggibile (HTTP 403).
+- **8.5:** `v19.angular.dev/guide/http/http-resource` non esiste: per `httpResource` si usa la
+  pagina API `v19.angular.dev/api/common/http/httpResource`. Attenzione: il sito risponde 200
+  anche alle pagine inesistenti, quindi la verifica si fa sul `<title>` della pagina.
+- **9.2.a:** aggiunta una quarta card con un `<ng-container>`, che serve all'esercizio su `ngProjectAs`.
+- **9.6.a:** `TabComponent`/`TabsComponent` su `main` non usano OnPush: con le proprietà semplici
+  impostate dal genitore la vista non si aggiornerebbe. La soluzione usa signal e OnPush.
+- **10.3:** la quantità usa `toSignal(valueChanges, { initialValue })` invece di `startWith`.
+- **10.9:** `handleChangeScore()` restituisce un nuovo oggetto: mutare quello esistente non notifica il signal.
+- **Route:** riordinate secondo la sequenza delle sezioni di `slides.org`.
+- **Smoke test:** eseguito con Chrome headless (`--dump-dom` + log della console) su tutte le 15
+  route di entrambi i branch. Nessun errore; verificato il DOM atteso dei nuovi esempi. Le
+  interazioni (click) non sono state automatizzate.
+
+---
+
 ## Decisioni prese
 
 Riferimento per tutti i task. Se una decisione cambia, aggiornala qui prima di eseguire i task
@@ -843,7 +865,7 @@ Criterio comune ai task **c**: il commento `# - [[][Playground]] TODO: ...` è s
        * - eliminare LegacyModule
        */
       ```
-- [ ] **9.1.b** [CODICE] — *Playground › standalone-components*: soluzione.
+- [x] **9.1.b** [CODICE] — *Playground › standalone-components*: soluzione.
   - **Branch:** `solutions`.
   - **Azione:** applica i 4 esercizi. `legacy.module.ts` va rimosso; nessun `standalone: true` esplicito (default v19).
 - [x] **9.1.c** [TESTO] — *Componenti Standalone*: link `http://localhost:4200/standalone-components`.
@@ -865,7 +887,7 @@ Criterio comune ai task **c**: il commento `# - [[][Playground]] TODO: ...` è s
        * - proiettare nell'header un <ng-container> usando ngProjectAs
        */
       ```
-- [ ] **9.2.b** [CODICE] — *Playground › content-projection*: soluzione dei 3 esercizi.
+- [x] **9.2.b** [CODICE] — *Playground › content-projection*: soluzione dei 3 esercizi.
   - **Branch:** `solutions`.
 - [x] **9.2.c** [TESTO] — *Content Projection*: link `http://localhost:4200/content-projection`.
 
@@ -887,7 +909,7 @@ Criterio comune ai task **c**: il commento `# - [[][Playground]] TODO: ...` è s
        * - sottoscrivere user$ una sola volta con @let e la pipe async
        */
       ```
-- [ ] **9.3.b** [CODICE] — *Playground › let-syntax*: soluzione dei 3 esercizi.
+- [x] **9.3.b** [CODICE] — *Playground › let-syntax*: soluzione dei 3 esercizi.
   - **Branch:** `solutions`.
 - [x] **9.3.c** [TESTO] — *Variabili nei Template (@let)*: link `http://localhost:4200/let-syntax`.
 
@@ -909,7 +931,7 @@ Criterio comune ai task **c**: il commento `# - [[][Playground]] TODO: ...` è s
        * - costruire la classe del badge con un template literal
        */
       ```
-- [ ] **9.4.b** [CODICE] — *Playground › template-literals*: soluzione dei 3 esercizi.
+- [x] **9.4.b** [CODICE] — *Playground › template-literals*: soluzione dei 3 esercizi.
   - **Branch:** `solutions`.
 - [x] **9.4.c** [TESTO] — *Template Literals*: link `http://localhost:4200/template-literals`.
 
@@ -933,7 +955,7 @@ Criterio comune ai task **c**: il commento `# - [[][Playground]] TODO: ...` è s
        * - rendere value obbligatorio con model.required()
        */
       ```
-- [ ] **9.5.b** [CODICE] — *Playground › model-inputs*: soluzione dei 4 esercizi.
+- [x] **9.5.b** [CODICE] — *Playground › model-inputs*: soluzione dei 4 esercizi.
   - **Branch:** `solutions`.
 - [x] **9.5.c** [TESTO] — *Two-Way Binding (Model Inputs)*: link `http://localhost:4200/model-inputs`.
 
@@ -956,7 +978,7 @@ Criterio comune ai task **c**: il commento `# - [[][Playground]] TODO: ...` è s
        * - includere anche il tab annidato nel <div> usando descendants: true
        */
       ```
-- [ ] **9.6.b** [CODICE] — *Playground › content-queries*: soluzione dei 3 esercizi.
+- [x] **9.6.b** [CODICE] — *Playground › content-queries*: soluzione dei 3 esercizi.
   - **Branch:** `solutions`.
 - [x] **9.6.c** [TESTO] — *Content Queries*: link `http://localhost:4200/content-queries`.
 
@@ -975,14 +997,14 @@ Decisione D7. Per i task su `main` va poi ribasato `solutions` (vedi "Note").
     service, `setInterval`. Fai lo stesso per `features/signal/ui/cart.component.ts`.
   - **Criterio di accettazione:** blocchi in italiano, nessun refuso, stessi esercizi.
 
-- [ ] **10.2** [CODICE] — *signal › counter (soluzione)*: incremento di 4 invece che di 3.
+- [x] **10.2** [CODICE] — *signal › counter (soluzione)*: incremento di 4 invece che di 3.
   - **Branch:** `solutions`.
   - **Problema:** l'esercizio chiede "increment by 4"; la soluzione implementa `incrementByThree` (+3).
   - **Azione:** in `SignalCounterComponent` e `CounterComponent` rinomina in `incrementByFour`
     (+4) e il pulsante in "Increment by four".
   - **Criterio di accettazione:** `grep -n -i three features/signal/ui/counter.component.ts` non restituisce nulla.
 
-- [ ] **10.3** [CODICE] — *signal › cart (soluzione)*: usare l'input per la quantità, non per il prezzo.
+- [x] **10.3** [CODICE] — *signal › cart (soluzione)*: usare l'input per la quantità, non per il prezzo.
   - **Branch:** `solutions`.
   - **Problema:** l'esercizio chiede "use an input to set quantity value". La soluzione collega
     invece un `<input>` al **prezzo** e rimuove `updatePrice()`.
@@ -1015,7 +1037,7 @@ Decisione D7. Per i task su `main` va poi ribasato `solutions` (vedi "Note").
       ```
   - **Criterio di accettazione:** blocchi presenti; build OK.
 
-- [ ] **10.5** [CODICE] — *input-signal (soluzione)*: limitare le modifiche a quanto richiesto.
+- [x] **10.5** [CODICE] — *input-signal (soluzione)*: limitare le modifiche a quanto richiesto.
   - **Branch:** `solutions`.
   - **Problema:** la soluzione rimuove da `input-signal.component.ts` la logica `#previousIndex`,
     il `console.log` e il commento `changeDetection` presenti su `main` (estranei all'esercizio).
@@ -1028,7 +1050,7 @@ Decisione D7. Per i task su `main` va poi ribasato `solutions` (vedi "Note").
   - **Criterio di accettazione:** `git diff main solutions -- .../input-signal/input-signal.component.ts`
     è vuoto; `message.component.ts` non contiene righe `// ` di codice.
 
-- [ ] **10.6** [CODICE] — *linked-signal (soluzione)*: portare e completare la soluzione da `archive/stash-0`.
+- [x] **10.6** [CODICE] — *linked-signal (soluzione)*: portare e completare la soluzione da `archive/stash-0`.
   - **Branch:** `solutions`.
   - **Sorgente:** `git show archive/stash-0:projects/playground-signal/src/app/features/linked-signal/linked-signal.component.ts`.
   - **Azione:**
@@ -1043,7 +1065,7 @@ Decisione D7. Per i task su `main` va poi ribasato `solutions` (vedi "Note").
   - **Criterio di accettazione:** cambiando prodotto la quantità torna al default; con l'opzione
     vuota resta il valore precedente; la quantità resta modificabile a mano.
 
-- [ ] **10.7** [CODICE] — *view-queries › view-child (soluzione)*: portare la soluzione da `archive/stash-0`.
+- [x] **10.7** [CODICE] — *view-queries › view-child (soluzione)*: portare la soluzione da `archive/stash-0`.
   - **Branch:** `solutions`.
   - **Sorgente:** `git show archive/stash-0:projects/playground-signal/src/app/features/view-queries/view-child.component.ts`.
   - **Azione:** applica i 3 esercizi:
@@ -1054,7 +1076,7 @@ Decisione D7. Per i task su `main` va poi ribasato `solutions` (vedi "Note").
     Rimuovi le righe commentate alternative dello stash, tranne il commento esplicativo del passo intermedio.
   - **Criterio di accettazione:** il template mostra `count` letto da `TaskStoreService` via `viewChild(..., { read })`.
 
-- [ ] **10.8** [CODICE] — *view-queries › view-children e pagina (soluzione)*: portare la soluzione da `archive/stash-0`.
+- [x] **10.8** [CODICE] — *view-queries › view-children e pagina (soluzione)*: portare la soluzione da `archive/stash-0`.
   - **Branch:** `solutions`.
   - **Sorgente:** stash per `view-children.component.ts` e `view-queries.component.ts`.
   - **Azione:**
@@ -1068,7 +1090,7 @@ Decisione D7. Per i task su `main` va poi ribasato `solutions` (vedi "Note").
       `ngOnInit`, sostituiscila con un pulsante "Mostra/Nascondi" invece di rimuoverla.
   - **Criterio di accettazione:** il contatore globale si aggiorna aggiungendo task in qualunque colonna.
 
-- [ ] **10.9** [CODICE] — *http-resource (esercizi + soluzione)*: formalizzare gli esercizi e portare la soluzione da `archive/stash-0`.
+- [x] **10.9** [CODICE] — *http-resource (esercizi + soluzione)*: formalizzare gli esercizi e portare la soluzione da `archive/stash-0`.
   - **Branch:** prima `main` (esercizi), poi `solutions` (soluzione).
   - **Problema:** su `main` `ui/movie-info.component.ts` contiene select e pulsanti commentati ma
     nessun blocco esercizi.
@@ -1095,7 +1117,7 @@ Decisione D7. Per i task su `main` va poi ribasato `solutions` (vedi "Note").
 
 Tutti i task sono `[MANUALE]`.
 
-- [ ] **11.1** [MANUALE] — *Coerenza link ↔ route*: ogni link playground in `slides.org` corrisponde a una route.
+- [x] **11.1** [MANUALE] — *Coerenza link ↔ route*: ogni link playground in `slides.org` corrisponde a una route.
   - **Branch:** `main`.
   - **Azione:**
     ```
@@ -1105,18 +1127,18 @@ Tutti i task sono `[MANUALE]`.
     ```
   - **Criterio di accettazione:** output vuoto (15 route, 15 link); `grep -n 'TODO' slides.org` non restituisce righe.
 
-- [ ] **11.2** [MANUALE] — *Build e smoke test su entrambi i branch*.
+- [x] **11.2** [MANUALE] — *Build e smoke test su entrambi i branch*.
   - **Azione:**
     - Su `main` e su `solutions` (dopo `git rebase main`): `npx ng build --configuration development`
       + `npm start`, poi visita tutte le 15 route.
     - Su `solutions`, verifica a mano ogni esercizio con il criterio del rispettivo task (Fasi 9 e 10).
   - **Criterio di accettazione:** build OK su entrambi; nessun errore in console non intenzionale.
 
-- [ ] **11.3** [MANUALE] — *Pulizia*: eliminare il branch di archivio.
+- [x] **11.3** [MANUALE] — *Pulizia*: eliminare il branch di archivio.
   - **Azione:** `git branch -D archive/stash-0` (solo dopo 10.6–10.9 completati e committati).
   - **Criterio di accettazione:** `git branch --list 'archive/*'` vuoto.
 
-- [ ] **11.4** [MANUALE] — *Push finale* su entrambi i remote.
+- [x] **11.4** [MANUALE] — *Push finale* su entrambi i remote.
   - **Azione:**
     - `git push origin main && git push github main`
     - `git push --force-with-lease origin solutions && git push --force-with-lease github solutions`
