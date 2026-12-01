@@ -44,7 +44,7 @@ class SignalCounterService {
 
     <button (click)="increment()">Increment</button>
     <button (click)="incrementByTwo()">Increment by two</button>
-    <button (click)="incrementByThree()">Increment by three</button>
+    <button (click)="incrementByFour()">Increment by four</button>
     <button (click)="reset()">Reset</button>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -66,8 +66,8 @@ export class SignalCounterComponent {
     this.store.count.update((value) => value + 2);
   }
 
-  incrementByThree() {
-    this.store.count.update((value) => value + 3);
+  incrementByFour() {
+    this.store.count.update((value) => value + 4);
   }
 
   reset() {
@@ -100,7 +100,7 @@ class CounterService {
 
     <button (click)="increment()">Increment</button>
     <button (click)="incrementByTwo()">Increment by two</button>
-    <button (click)="incrementByThree()">Increment by three</button>
+    <button (click)="incrementByFour()">Increment by four</button>
     <button (click)="reset()">Reset</button>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -129,8 +129,8 @@ export class CounterComponent {
     this.store.updateData();
   }
 
-  incrementByThree() {
-    this.store.count = this.store.count + 3;
+  incrementByFour() {
+    this.store.count = this.store.count + 4;
     this.store.updateData();
   }
 

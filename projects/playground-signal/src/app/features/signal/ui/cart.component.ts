@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { startWith } from 'rxjs';
 
 /**
  * - usare un campo input per impostare il valore della quantità
@@ -15,19 +14,20 @@ import { startWith } from 'rxjs';
     <p>Quantity: {{ quantity() }}</p>
     <p>Total: {{ total() }}</p>
 
-    <input type="number" [formControl]="priceFormControl" />
-    <button (click)="updateQuantity()">Update Quantity</button>
+    <button (click)="updatePrice()">Update Price</button>
+    <input type="number" min="0" [formControl]="quantityFormControl" />
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SignalCartComponent {
-  priceFormControl = new FormControl<number>(10, { nonNullable: true });
-  price = toSignal(this.priceFormControl.valueChanges.pipe(startWith(10)));
-  quantity = signal(2);
+  price = signal(10);
 
-  total = computed(() => (this.price() ?? 0) * this.quantity());
+  quantityFormControl = new FormControl<number>(2, { nonNullable: true });
+  quantity = toSignal(this.quantityFormControl.valueChanges, { initialValue: this.quantityFormControl.value });
 
-  updateQuantity() {
-    this.quantity.update((value) => value + 1);
+  total = computed(() => this.price() * this.quantity());
+
+  updatePrice() {
+    this.price.set(20);
   }
 }

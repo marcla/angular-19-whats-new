@@ -22,6 +22,11 @@ export class LifecycleHooksComponent {
   @ViewChild('listContainer') listContainer!: ElementRef;
   items: string[] = [];
 
+  /**
+   * afterNextRender() registrato nel costruttore non basterebbe: viene eseguito una sola volta,
+   * al primo render, e non dopo l'aggiunta dei nuovi elementi. Servirebbe registrarlo di nuovo
+   * a ogni click (passando l'injector); afterRender() invece viene eseguito dopo ogni render.
+   */
   constructor() {
     afterRender(() => {
       this.listContainer.nativeElement.scrollTop = this.listContainer.nativeElement.scrollHeight; // Scorri in basso dopo l'aggiornamento del DOM
