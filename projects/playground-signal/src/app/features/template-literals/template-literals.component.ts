@@ -12,9 +12,9 @@ type Level = 'junior' | 'senior';
   template: `
     <h1>Template literals</h1>
 
-    <div class="user-card" [title]="user().name + ' ' + user().lastname + ' (' + user().level + ')'">
-      <p>Descrizione: {{ user().name }} {{ user().lastname }}, {{ user().age }} anni</p>
-      <span [class]="'badge badge-' + user().level">{{ user().level }}</span>
+    <div class="user-card" [title]="\`\${user().name} \${user().lastname} (\${user().level})\`">
+      <p>{{ \`Descrizione: \${user().name} \${user().lastname}, \${user().age} anni\` }}</p>
+      <span [class]="\`badge badge-\${user().level}\`">{{ user().level }}</span>
     </div>
 
     <button (click)="toggleLevel()">Cambia livello</button>

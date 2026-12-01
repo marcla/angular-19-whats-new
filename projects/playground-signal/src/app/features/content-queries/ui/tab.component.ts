@@ -1,16 +1,17 @@
-import { Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, signal } from '@angular/core';
 
 @Component({
   selector: 'app-tab',
   template: `
-    @if (active) {
+    @if (active()) {
       <ng-content />
     }
   `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TabComponent {
-  @Input({ required: true }) label!: string;
+  label = input.required<string>();
 
   /** Impostato dal componente TabsComponent */
-  active = false;
+  active = signal(false);
 }

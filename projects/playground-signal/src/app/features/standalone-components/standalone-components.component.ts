@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { LegacyModule } from './legacy.module';
+import { GreetingComponent } from './ui/greeting.component';
 
 /**
  * - convertire InitialsPipe in pipe standalone e importarla direttamente dove serve
@@ -10,7 +10,7 @@ import { LegacyModule } from './legacy.module';
  */
 
 @Component({
-  imports: [LegacyModule],
+  imports: [GreetingComponent],
   template: `
     <h1>Componenti standalone</h1>
 

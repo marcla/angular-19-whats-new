@@ -1,4 +1,4 @@
-import { AfterContentInit, Component, ContentChildren, QueryList } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, contentChildren, effect, signal } from '@angular/core';
 
 import { TabComponent } from './tab.component';
 
@@ -6,8 +6,10 @@ import { TabComponent } from './tab.component';
   selector: 'app-tabs',
   template: `
     <nav>
-      @for (tab of tabs; track tab) {
-        <button type="button" [class.active]="tab.active" (click)="select(tab)">{{ tab.label }}</button>
+      @for (tab of tabs(); track tab; let index = $index) {
+        <button type="button" [class.active]="tab === current()" (click)="selectedIndex.set(index)">
+          {{ tab.label() }}
+        </button>
       }
     </nav>
 
@@ -30,19 +32,21 @@ import { TabComponent } from './tab.component';
       padding: 8px 16px;
     }
   `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class TabsComponent implements AfterContentInit {
-  @ContentChildren(TabComponent) tabs!: QueryList<TabComponent>;
+export class TabsComponent {
+  // descendants: true include anche i tab annidati dentro altri elementi proiettati
+  tabs = contentChildren(TabComponent, { descendants: true });
 
-  ngAfterContentInit(): void {
-    const first = this.tabs.first;
+  selectedIndex = signal(0);
 
-    if (first) {
-      first.active = true;
-    }
-  }
+  current = computed<TabComponent | undefined>(() => this.tabs()[this.selectedIndex()]);
 
-  select(selected: TabComponent) {
-    this.tabs.forEach((tab) => (tab.active = tab === selected));
+  constructor() {
+    // Sincronizza lo stato "attivo" di ogni tab con il tab corrente
+    effect(() => {
+      const current = this.current();
+      this.tabs().forEach((tab) => tab.active.set(tab === current));
+    });
   }
 }

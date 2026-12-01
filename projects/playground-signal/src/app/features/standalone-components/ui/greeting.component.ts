@@ -1,8 +1,11 @@
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 
+import { HighlightDirective } from './highlight.directive';
+import { InitialsPipe } from './initials.pipe';
+
 @Component({
   selector: 'app-greeting',
-  standalone: false,
+  imports: [HighlightDirective, InitialsPipe],
   template: `<p appHighlight="lightblue">Ciao {{ name }} ({{ name | initials }})</p>`,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

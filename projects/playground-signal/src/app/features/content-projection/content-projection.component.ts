@@ -20,20 +20,20 @@ import { CardComponent } from './ui/card.component';
     </app-card>
 
     <app-card>
-      <p>Questa card non riceve un header: oggi l'intestazione resta vuota.</p>
+      <p>Questa card non riceve un header: viene mostrato il contenuto di fallback.</p>
       <span card-footer>Aggiornata ieri</span>
     </app-card>
 
     <app-card>
       <h3 card-header>Card senza footer</h3>
-      <p>Questa card non riceve un footer: oggi il piè di pagina resta vuoto.</p>
+      <p>Questa card non riceve un footer: viene mostrato il contenuto di fallback.</p>
     </app-card>
 
     <app-card>
-      <ng-container>
+      <ng-container ngProjectAs="[card-header]">
         <em>Titolo</em> composto da più nodi
       </ng-container>
-      <p>L'intestazione di questa card è dentro un ng-container: oggi finisce nel corpo.</p>
+      <p>Grazie a ngProjectAs, il contenuto dell'ng-container viene proiettato nell'header.</p>
     </app-card>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,

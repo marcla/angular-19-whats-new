@@ -19,7 +19,7 @@ import { TabsComponent } from './ui/tabs.component';
       <app-tab label="Dettagli">Contenuto dei dettagli.</app-tab>
 
       <div class="wrapper">
-        <app-tab label="Annidato">Questo tab è dentro un div: oggi non compare tra i pulsanti.</app-tab>
+        <app-tab label="Annidato">Questo tab è dentro un div: grazie a descendants: true compare tra i pulsanti.</app-tab>
       </div>
     </app-tabs>
   `,

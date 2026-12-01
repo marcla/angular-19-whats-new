@@ -4,7 +4,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   selector: 'app-card',
   template: `
     <header>
-      <ng-content select="[card-header]" />
+      <ng-content select="[card-header]">Senza titolo</ng-content>
     </header>
 
     <section>
@@ -12,7 +12,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
     </section>
 
     <footer>
-      <ng-content select="[card-footer]" />
+      <ng-content select="[card-footer]">Nessuna informazione aggiuntiva</ng-content>
     </footer>
   `,
   styles: `

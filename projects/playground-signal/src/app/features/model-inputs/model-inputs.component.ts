@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 
 import { RatingComponent } from './ui/rating.component';
 
@@ -16,10 +16,10 @@ import { RatingComponent } from './ui/rating.component';
 
     <app-rating [(value)]="rating" />
 
-    <p>Valutazione: {{ rating }}</p>
+    <p>Valutazione: {{ rating() }}</p>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ModelInputsComponent {
-  rating = 3;
+  rating = signal(3);
 }

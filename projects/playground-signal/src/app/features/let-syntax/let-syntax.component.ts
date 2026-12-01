@@ -15,20 +15,23 @@ type OrderItem = { name: string; price: number; quantity: number };
   template: `
     <h1>Riepilogo ordine</h1>
 
-    <p>Operatore: {{ (user$ | async)?.name }} ({{ (user$ | async)?.role }})</p>
+    @let user = user$ | async;
+    <p>Operatore: {{ user?.name }} ({{ user?.role }})</p>
 
     <h2>Spedizione</h2>
-    <p>Città: {{ order.customer.address.city }}</p>
-    <p>Consegna prevista a {{ order.customer.address.city }} entro 3 giorni.</p>
-    <p>Spedizione gratuita per {{ order.customer.address.city }}: {{ order.customer.address.city === 'Milano' ? 'sì' : 'no' }}</p>
+    @let city = order.customer.address.city;
+    <p>Città: {{ city }}</p>
+    <p>Consegna prevista a {{ city }} entro 3 giorni.</p>
+    <p>Spedizione gratuita per {{ city }}: {{ city === 'Milano' ? 'sì' : 'no' }}</p>
 
     <h2>Articoli</h2>
     <ul>
       @for (item of order.items; track item.name) {
+        @let lineTotal = item.price * item.quantity;
         <li>
-          {{ item.name }}: {{ item.price * item.quantity | currency: 'EUR' }}
-          @if (item.price * item.quantity > 100) {
-            <strong>(sopra i 100 €: {{ item.price * item.quantity | currency: 'EUR' }})</strong>
+          {{ item.name }}: {{ lineTotal | currency: 'EUR' }}
+          @if (lineTotal > 100) {
+            <strong>(sopra i 100 €: {{ lineTotal | currency: 'EUR' }})</strong>
           }
         </li>
       }
