@@ -2,12 +2,12 @@
 #+AUTHOR:   Claudio Marchiori
 #+LANGUAGE: it
 
-* Componenti Standalone (Novità dalla v16)
+* Componenti Standalone (Novità dalla v14, stabile da v15)
 
 - [[https://angular.dev/guide/components#using-components][Guida ufficiale Angular]]
 # - [[][Playground]] TODO: creare esempio in projects/playground-signal (feature "standalone-components")
 
-In Angular 16 è stata introdotta una nuova tipologia di componenti, le *standalone components*, che offrono un modo più semplice e modulare di sviluppare le applicazioni.
+Angular 14 ha introdotto in developer preview una nuova tipologia di componenti, le *standalone components*, diventate stabili con Angular 15: offrono un modo più semplice e modulare di sviluppare le applicazioni. Precede il range del corso (16→19), ma è inclusa come base per le sezioni successive.
 La principale differenza rispetto ai componenti tradizionali è che non necessitano di essere dichiarati all'interno di un modulo *NgModule*. Questo semplifica la struttura e il boilerplate del codice, rendendolo più leggibile e manutenibile.
 Un componente standalone dichiara le proprie dipendenze (componenti, direttive e pipe) direttamente tramite la proprietà ~imports~ del decoratore ~@Component~.
 
@@ -19,7 +19,7 @@ Un componente standalone dichiara le proprie dipendenze (componenti, direttive e
   - Maggiore modularità: componenti, direttive e pipe più indipendenti e riutilizzabili.
   - Migliore leggibilità e manutenibilità del codice.
 
-** Approccio con moduli (Angular < 16)
+** Approccio con moduli (NgModule)
 
 #+BEGIN_SRC typescript
 import { NgModule } from '@angular/core';
@@ -47,7 +47,7 @@ import { ButtonComponent } from './button.component';
 export class ButtonModule { }
 #+END_SRC
 
-** Approccio con componenti standalone (Angular >= 16)
+** Approccio con componenti standalone (Angular ≥ 15)
 
 #+BEGIN_SRC typescript
 import { Component, Input } from '@angular/core';
@@ -55,12 +55,12 @@ import { CommonModule } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { ReactiveFormsModule } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { FooService } from './foo.service';
 
 @Component({
   selector: 'app-button',
-  standalone: true, // ← definizione di un componente standalone
+  standalone: true, // ← necessario fino alla v18, implicito dalla v19
   imports: [ // ← Qui si dichiarano le dipendenze
     CommonModule,
     MatIconModule,
@@ -68,7 +68,7 @@ import { FooService } from './foo.service';
     MatTooltipModule,
     ReactiveFormsModule,
     /* ... */
-  ]
+  ],
   providers: [FooService, /* ... */], // ← Qui si dichiarano i servizi
   template: `
     <button mat-raised-button
@@ -98,16 +98,17 @@ export class ButtonComponent {
 
 ** Componenti Standalone
 
-Un componente standalone è un componente a tutti gli effetti, con la differenza che viene definito come tale tramite la proprietà ~standalone: true~ nel decoratore.
+Un componente standalone è un componente a tutti gli effetti, con la differenza che non appartiene a nessun NgModule. Fino alla v18 un componente standalone si dichiarava con ~standalone: true~; dalla v19 è il comportamento predefinito.
 
 #+BEGIN_SRC typescript
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-my-component',
-  standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, /* ... */]
+  standalone: true, // necessario fino alla v18, implicito dalla v19
+  imports: [CommonModule, ReactiveFormsModule, /* ... */],
   template: `
     <p>This is a standalone component!</p>
   `,
@@ -119,12 +120,12 @@ export class MyComponent { }
 
 *** Direttive Standalone
 
-Anche le direttive possono essere definite come standalone, utilizzando la stessa proprietà ~standalone: true~ nel decoratore ~@Directive~.
+Anche le direttive possono essere standalone: fino alla v18 con la stessa proprietà ~standalone: true~ nel decoratore ~@Directive~, dalla v19 per impostazione predefinita.
 
 #+BEGIN_SRC typescript
 @Directive({
   selector: '[appMyAttribute]',
-  standalone: true,
+  standalone: true, // necessario fino alla v18, implicito dalla v19
   providers: []
 })
 export class MyAttributeDirective { }
@@ -137,7 +138,7 @@ Analogamente, anche le pipe possono essere standalone e dichiarate all'interno d
 #+BEGIN_SRC typescript
 @Pipe({
   name: 'myFilter',
-  standalone: true
+  standalone: true // necessario fino alla v18, implicito dalla v19
 })
 export class MyFilterPipe implements PipeTransform {
   transform(value: any, ...args: any[]): any {
@@ -159,7 +160,7 @@ import { FooService } from './foo.service';
 
 @Component({
   // ...
-  standalone: true,
+  standalone: true, // necessario fino alla v18, implicito dalla v19
   imports: [MyAppComponent, MyAttributeDirective, MyFilterPipe],
   providers: [FooService],
   /* ... */
@@ -173,17 +174,17 @@ Come hai visto, i componenti standalone offrono un approccio più snello e modul
 
 - *Componenti standalone*: *devono* dichiarare le proprie dipendenze (componenti, direttive e pipe) tramite la proprietà ~imports~ del decoratore ~@Component~. Questo è necessario perché il componente standalone deve sapere quali altri elementi può utilizzare nel suo template e nella sua logica.
 
-- *Direttive e pipe standalone*: *non* necessitano di importare la proprietà ~imports~. Questo perché direttive e pipe, per loro natura, non hanno dipendenze da altri componenti, direttive o pipe. Sono elementi "autonomi" che vengono utilizzati *dai* componenti, ma non ne "importano" altri.
+- *Direttive e pipe standalone*: i decoratori ~@Directive~ e ~@Pipe~ *non hanno* una proprietà ~imports~. Non avendo un template, non devono dichiarare dipendenze di template (componenti, direttive o pipe). Possono comunque avere dipendenze verso servizi, ottenute tramite la Dependency Injection (~inject()~ o ~providers~).
 
 *** Perché questa differenza?
 
 La differenza fondamentale risiede nel ruolo che componenti, direttive e pipe svolgono all'interno dell'applicazione:
 
-- *Componenti*: sono i "mattoni" fondamentali dell'interfaccia utente. Possono contenere altri componenti, utilizzare direttive e pipe, e hanno una logica propria. Per questo motivo, hanno bisogno di "sapere" quali sono le loro dipendenze, e lo fanno tramite ~imports~.
+- *Componenti*: sono i "mattoni" fondamentali dell'interfaccia utente. Hanno un template che può contenere altri componenti, direttive e pipe: per questo devono dichiarare tramite ~imports~ quali elementi il template può usare.
 
-- *Direttive*: sono "*istruzioni*" che modificano il comportamento o l'aspetto degli elementi del DOM. Non "contengono" altri elementi, ma vengono "utilizzate" da essi. Per questo motivo, non hanno bisogno di importare nulla.
+- *Direttive*: modificano il comportamento o l'aspetto dell'elemento del DOM su cui sono applicate. Non hanno un template proprio, quindi non c'è nulla da importare; eventuali servizi arrivano tramite DI.
 
-- *Pipe*: trasformano i dati in un formato specifico. Anche loro sono "autonome" e non dipendono da altri elementi.
+- *Pipe*: trasformano i dati in un formato specifico. Anche loro non hanno un template; se servono servizi (ad esempio per la localizzazione), li ottengono tramite DI.
 
 ** Retrocompatibilità
 
@@ -266,8 +267,8 @@ bootstrapApplication(AppComponent, appConfig);
   #+BEGIN_SRC typescript
   import { bootstrapApplication } from '@angular/platform-browser';
   import { AppComponent } from './app/app.component';
-  import { provideRouter } from '@angular/router';
-  import { routes } from './app.routes'; // Importa le tue rotte
+  import { provideRouter, withComponentInputBinding } from '@angular/router';
+  import { routes } from './app/app.routes'; // Importa le tue rotte
 
   bootstrapApplication(AppComponent, {
     providers: [
@@ -287,7 +288,7 @@ I componenti standalone semplificano la struttura di un'applicazione Angular eli
 - [[https://angular.dev/guide/directives/directive-composition-api][Guida ufficiale Angular]]
 - [[http://localhost:4200/directive-composition][Playground]]
 
-A partire da Angular 15, puoi comporre componenti e direttive in modo più modulare grazie alle *Directive Composition API*.
+A partire da Angular 15, puoi comporre componenti e direttive in modo più modulare grazie alle *Directive Composition API*. Precede il range del corso (16→19), ma è inclusa come base per le sezioni successive.
 
 L'uso principale di ~hostDirectives~ è *sulle direttive* per creare *comportamenti componibili e modulari*.
 Questa tecnica permette di *raggruppare più direttive in una sola*, mantenendo il codice più pulito e riutilizzabile.
@@ -308,7 +309,6 @@ L'elemento chiave di questa API è la proprietà ~hostDirectives~, che consente 
 /* ↓ @Directive */
 @Directive({
   selector: '[appAdvancedTooltip]',
-  standalone: true,
   hostDirectives: [{ directive: TooltipDirective, inputs: ['message'], outputs: ['onShow'] }]
 })
 export class AdvancedTooltipDirective {}
@@ -316,7 +316,6 @@ export class AdvancedTooltipDirective {}
 /* ↓ @Component */
 @Component({
   selector: 'app-loading-button',
-  standalone: true,
   template: `<button>Carica</button>`,
   hostDirectives: [{ directive: PositionDirective, inputs: ['someInput'], outputs: ['someOutput'] }]
 })
@@ -325,13 +324,13 @@ export class LoadingButtonComponent {}
 
 ** Differenza tra hostDirectives ed ereditarietà classica
 
-L'uso di ~hostDirectives~ *non* fa ereditare i metodi interni della direttiva aggiunta, *a differenza di `extends`* nell'ereditarietà classica.
+L'uso di ~hostDirectives~ *non* fa ereditare i metodi della direttiva aggiunta, *a differenza di `extends`* nell'ereditarietà classica. Con ~extends~ la classe figlia eredita anche input, output e host binding dichiarati nella classe base; con ~hostDirectives~ input e output sono disponibili solo se li esponi esplicitamente.
 
 *Differenza tra `hostDirectives` ed `extends`*
 | *Caratteristica*             | *`extends` (Ereditarietà classica)* | *`hostDirectives`* |
 |------------------------------|----------------------------------|------------------|
 | *Eredita metodi e proprietà protette/private* | Sì | No |
-| *Eredita input/output* | No (deve essere ridefinito) | Sì (se esplicitamente mappato) |
+| *Eredita input/output* | Sì (ereditati dalla classe base) | Solo se esposti in ~inputs~/~outputs~ |
 | *Eredita metodi pubblici* | Sì | No |
 | *Supporta più "estensioni"* | No (solo una classe base) | Sì (può aggregare più direttive) |
 
@@ -347,7 +346,6 @@ L'uso di ~hostDirectives~ *non* fa ereditare i metodi interni della direttiva ag
 #+BEGIN_SRC typescript
 @Directive({
   selector: '[appBase]',
-  standalone: true
 })
 export class BaseDirective {
   @Input() value = 'Base Value';
@@ -359,7 +357,6 @@ export class BaseDirective {
 
 @Directive({
   selector: '[appEnhanced]',
-  standalone: true,
   hostDirectives: [
     {
       directive: BaseDirective,
@@ -383,7 +380,6 @@ Devi *iniettare la direttiva inclusa* manualmente nel costruttore:
 #+BEGIN_SRC typescript
 @Directive({
   selector: '[appEnhanced]',
-  standalone: true,
   hostDirectives: [{ directive: BaseDirective, inputs: ['value'] }]
 })
 export class EnhancedDirective {
@@ -403,13 +399,12 @@ Tuttavia, *se non vengono specificati, il componente o la direttiva che utilizza
 
 *Cosa succede se non vengono dichiarati?*
 - Gli input e gli output della direttiva *non saranno accessibili* nel contesto in cui è usata.
-- Se il componente o la direttiva tenta di accedere a un input/output non mappato, *Angular non genererà errori*, ma semplicemente ignorerà tali proprietà.
+- Se nel template provi a fare binding a un input non esposto (es. ~<div appExample [someInput]="x">~), *Angular genera un errore di compilazione* (NG8002: "Can't bind to 'someInput' since it isn't a known property").
 
 *Esempio senza mapping di inputs/outputs*
 #+BEGIN_SRC typescript
 @Directive({
   selector: '[appExample]',
-  standalone: true,
   hostDirectives: [{ directive: SomeDirective }]
 })
 export class ExampleDirective {}
@@ -429,7 +424,7 @@ Qui, ~appExample~ utilizza ~SomeDirective~, *ma non ha accesso ai suoi input/out
 
 2. *Se la direttiva modifica il DOM del componente*
    - =hostDirectives= *non modifica il template*, ma solo i suoi host bindings.
-   - Se hai bisogno di cambiare il DOM, usa invece una direttiva strutturale (=*ngIf=, =*ngFor=).
+   - Se hai bisogno di cambiare il DOM, modifica il template del componente (ad esempio con il control flow ~@if~/~@for~ introdotto nella v17) o usa una direttiva strutturale.
 
 ** Conclusione
 
@@ -437,19 +432,19 @@ Le ~hostDirectives~ favoriscono la composizione rispetto all'ereditarietà class
 
 -----
 
-* Lazy-loading Components (Novità dalla v17)
+* Lazy-loading Components (Novità dalla v14)
 
 - [[https://angular.dev/guide/components/programmatic-rendering#lazy-loading-components][Guida ufficiale Angular]]
 - [[http://localhost:4200/lazy-loading][Playground]]
 
-A partire da Angular 17, puoi *caricare dinamicamente i componenti in modo lazy* senza doverli dichiarare manualmente nei moduli o nei componenti host.
+Grazie ai componenti standalone (v14), puoi *caricare dinamicamente un singolo componente in modo lazy* con ~import()~, senza dover caricare un intero NgModule. Precede il range del corso (16→19), ma è inclusa come base per le sezioni successive.
 
 ** Perché usare il Lazy-Loading dei componenti?
 - *Migliora le performance* riducendo il bundle iniziale dell’app.
 - *Evita dipendenze inutili* quando un componente non è sempre necessario.
 - *Carica componenti solo quando servono*, ad esempio modali, tabelle avanzate o widget dinamici.
 
-Prima di Angular 17, per creare un componente dinamico si usavano =ViewContainerRef= e =ComponentFactoryResolver=. Ora Angular fornisce un metodo più semplice ed efficiente.
+Fino alla v12, per creare un componente dinamico servivano =ComponentFactoryResolver= e un NgModule che lo dichiarasse. Dalla v13 =ViewContainerRef.createComponent()= accetta direttamente la classe del componente (=ComponentFactoryResolver= è deprecato), dalla v14 il componente può essere standalone e dalla v14.1 puoi impostarne gli input con =setInput()=.
 
 ** Come caricare un componente in modo lazy
 Il metodo chiave è =import()=, che consente di caricare un componente solo quando richiesto.
@@ -463,7 +458,6 @@ Nel componente host, utilizzi =ViewContainerRef= e il nuovo metodo =viewContaine
 /* ↓ Il componente che verrà caricato lazy */
 @Component({
   selector: 'app-lazy-table',
-  standalone: true,
   template: `<h2>Tabella Lazy</h2>`
 })
 export class LazyTableComponent {
@@ -473,7 +467,6 @@ export class LazyTableComponent {
 /* ↓ Il componente host */
 @Component({
   selector: 'app-dashboard',
-  standalone: true,
   template: `
     <button (click)="loadTable()">Carica Tabella</button>
     <ng-container #container></ng-container>
@@ -495,35 +488,39 @@ export class DashboardComponent {
 
 ** Conclusione
 - *Lazy-loading dei componenti* → permette di caricare dinamicamente elementi solo quando servono.
-- *Angular 17+ semplifica il processo* → con =import()= e =createComponent()=.
-- *Puoi passare input dinamici* → ai componenti caricati in modo lazy.
+- *I componenti standalone semplificano il processo* → bastano =import()= e =createComponent()=, senza NgModule.
+- *Puoi passare input dinamici* → ai componenti caricati in modo lazy, con =setInput()=.
+- *Alternativa dichiarativa* → dalla v17 il blocco ~@defer~ permette di differire il caricamento direttamente nel template.
 
 -----
 
-* afterRender, afterNextRender (Novità dalla v16, stabile da v17) e DestroyRef (Novità dalla v16)
+* afterRender, afterNextRender (Novità dalla v16.2, developer preview) e DestroyRef (Novità dalla v16)
 
 - [[https://angular.dev/guide/components/lifecycle#afterrender-and-afternextrender][Guida ufficiale Angular]]
 - [[http://localhost:4200/lifecycle-hooks][Playground]]
 
 Con l’introduzione delle nuove versioni di Angular, sono stati aggiunti nuovi lifecycle hooks che migliorano la gestione del rendering e della distruzione dei componenti. In particolare:
 
-- *afterRender*: viene eseguito *dopo che il template è stato renderizzato e la change detection è completata*.
-- *afterNextRender*: viene eseguito *solo una volta dopo il primo rendering del template*.
+- *afterRender*: viene eseguito *dopo ogni render dell'applicazione*, cioè dopo che Angular ha completato la change detection e aggiornato il DOM.
+- *afterNextRender*: viene eseguito *una sola volta, al prossimo render dell'applicazione*.
 - *DestroyRef*: una nuova API che semplifica la gestione della pulizia delle risorse senza dover implementare ~OnDestroy~.
+
+*Nota (v20+):* ~afterRender~ è stato rinominato ~afterEveryRender~ e, insieme ad ~afterNextRender~, è diventato stabile.
 
 ** Differenza tra afterRender e afterNextRender
 
 *Definizione chiara*:
 
-- *afterRender* viene chiamato *dopo ogni rendering del template*, quindi può essere eseguito più volte durante il ciclo di vita del componente, ogni volta che Angular aggiorna il DOM in seguito a un cambiamento dello stato.
-- *afterNextRender* viene chiamato *solo una volta, dopo il primo rendering del template*, e non si ripete più per l’intero ciclo di vita del componente.
+- *afterRender* viene chiamato *dopo ogni render dell'intera applicazione*, non solo quando cambia il template del componente che lo registra: può quindi essere eseguito molte volte durante il ciclo di vita del componente.
+- *afterNextRender* viene chiamato *una sola volta, al prossimo render*: se lo registri nel costruttore, coincide con il primo rendering del componente.
+- Nessuno dei due viene eseguito lato server (SSR): sono il posto giusto per il codice che deve accedere al DOM del browser.
 
 [[./docs/during-initialization-lifecycle.png]]
 
 *Esempio pratico di afterRender e afterNextRender*:
 
 #+BEGIN_SRC typescript
-import { Component, effect, afterRender, afterNextRender, Signal, signal } from '@angular/core';
+import { Component, afterRender, afterNextRender, signal } from '@angular/core';
 
 @Component({
   selector: 'app-demo',
@@ -531,7 +528,7 @@ import { Component, effect, afterRender, afterNextRender, Signal, signal } from 
              <button (click)="increment()">Incrementa</button>`
 })
 export class DemoComponent {
-  count: Signal<number> = signal(0);
+  count = signal(0); // ← WritableSignal<number>, espone set() e update()
 
   constructor() {
     afterRender(() => {
@@ -544,7 +541,7 @@ export class DemoComponent {
   }
 
   increment() {
-    this.count.set(this.count() + 1);
+    this.count.update((value) => value + 1);
   }
 }
 #+END_SRC
@@ -561,8 +558,8 @@ export class DemoComponent {
 | *ngAfterContentChecked*     | Dopo ogni change detection sul contenuto proiettato                   | Sì                          |
 | *ngAfterViewInit*           | Dopo che la view e i figli sono stati inizializzati                   | No                          |
 | *ngAfterViewChecked*        | Dopo ogni change detection della view                                | Sì                          |
-| *afterRender*               | Dopo ogni aggiornamento del template e della change detection         | Sì                          |
-| *afterNextRender*           | Solo una volta, dopo il primo rendering del template                 | No                          |
+| *afterRender*               | Dopo ogni render dell'applicazione (solo nel browser)                 | Sì                          |
+| *afterNextRender*           | Una sola volta, al prossimo render dell'applicazione (solo nel browser) | No                        |
 
 *Esempi di differenze*:
 
@@ -615,8 +612,8 @@ export class DemoComponent {
 
 *Vantaggi di DestroyRef*:
 - *Non richiede di implementare OnDestroy*.
-- *Può essere usato direttamente nei servizi*, mentre ~ngOnDestroy~ è disponibile solo nei componenti o direttive.
-- *Consente una gestione più pulita della distruzione*.
+- *Può essere usato da qualunque injection context*, anche da funzioni di utilità riutilizzabili che non sono classi (ad esempio una funzione che apre una subscription e registra da sola la propria pulizia).
+- *Permette di registrare più callback*, anche da punti diversi del codice.
 
 *Esempio pratico con Observable*
 Immagina di avere un componente che si iscrive a un ~Observable~:
@@ -649,7 +646,8 @@ export class TimerComponent {
 | *Caratteristica*                | *OnDestroy*     | *DestroyRef*      |
 |----------------------------------|----------------|-------------------|
 | *Richiede implementazione*      | Sì             | No               |
-| *Può essere usato nei servizi*  | No             | Sì               |
+| *Può essere usato nei servizi*  | Sì             | Sì               |
+| *Utilizzabile da funzioni di utilità* | No       | Sì               |
 | *Si integra con Dependency Injection* | No       | Sì               |
 | *Registra più callback*         | No             | Sì               |
 
@@ -657,8 +655,8 @@ export class TimerComponent {
 
 ** Conclusione
 
-- *afterRender*: eseguito *dopo ogni aggiornamento del template*.
-- *afterNextRender*: eseguito *una sola volta dopo il primo rendering*.
+- *afterRender*: eseguito *dopo ogni render dell'applicazione*, solo nel browser.
+- *afterNextRender*: eseguito *una sola volta, al prossimo render*, solo nel browser.
 - *ngOnDestroy*: metodo classico per la pulizia dei componenti.
 - *DestroyRef*: API moderna per registrare callback di cleanup in modo più flessibile.
 
@@ -670,18 +668,20 @@ export class TimerComponent {
 
 -----
 
-* Content Projection (<ng-content>)
+* Content Projection (<ng-content>) (fallback content dalla v18)
 
 - [[https://angular.dev/guide/components/content-projection][Guida ufficiale Angular]]
 # - [[][Playground]] TODO: creare esempio in projects/playground-signal (feature "content-projection")
 
 ** Introduzione
 
-La content projection è una funzionalità di Angular che consente di inserire contenuti esterni all'interno di un componente. A partire dalla versione 16, Angular ha introdotto nuove funzionalità per rendere la content projection più potente e flessibile, come il supporto per i *valori di default* nei blocchi ~<ng-content>~.
+La content projection è una funzionalità di Angular che consente di inserire contenuti esterni all'interno di un componente. Esiste da sempre in Angular; con la versione 18 è stato aggiunto il supporto al *contenuto di fallback* nei blocchi ~<ng-content>~.
 
-** Default Value per la Content Projection (Novità dalla v16)
+** Contenuto di fallback per <ng-content> (Novità dalla v18)
 
-A partire da Angular 16, puoi definire un *valore di default* per i blocchi ~<ng-content>~. Se il contenuto proiettato non è fornito, verrà utilizzato il valore di default.
+A partire da Angular 18, puoi definire un *contenuto di fallback* direttamente dentro i blocchi ~<ng-content>~. Se il genitore non proietta alcun contenuto per quello slot, viene mostrato il fallback.
+
+*Limite:* il fallback viene valutato alla creazione del componente. Se il contenuto proiettato viene rimosso in seguito (ad esempio un ~@if~ che passa da ~true~ a ~false~), il fallback non ricompare.
 
 #+BEGIN_SRC html
 <!-- Componente figlio -->
@@ -712,11 +712,11 @@ A partire da Angular 16, puoi definire un *valore di default* per i blocchi ~<ng
 
 ** Conclusione
 
-La content projection permette di creare componenti "contenitore" flessibili e riutilizzabili, delegando al genitore la scelta del contenuto da visualizzare. Il supporto ai valori di default, introdotto dalla v16, evita di dover gestire manualmente i casi in cui il contenuto proiettato non viene fornito, semplificando componenti come card, modali o layout generici che devono funzionare anche senza contenuto esplicito.
+La content projection permette di creare componenti "contenitore" flessibili e riutilizzabili, delegando al genitore la scelta del contenuto da visualizzare. Il supporto al contenuto di fallback, introdotto nella v18, evita di dover gestire manualmente i casi in cui il contenuto proiettato non viene fornito, semplificando componenti come card, modali o layout generici che devono funzionare anche senza contenuto esplicito.
 
 -----
 
-* Deferred Loading (@defer) (Novità dalla v17)
+* Deferred Loading (@defer) (Novità dalla v17, stabile da v18)
 
 - [[https://angular.dev/guide/templates/defer][Guida ufficiale Angular]]
 - [[http://localhost:4200/deferred][Playground]]
@@ -724,12 +724,12 @@ La content projection permette di creare componenti "contenitore" flessibili e r
 ** Introduzione
 
 Il deferred loading (caricamento differito) è una tecnica che consente di caricare parti di un'applicazione solo quando sono necessarie, migliorando le prestazioni iniziali.
-Angular introduce la direttiva ~@defer~ a partire dalla versione 17 per implementare facilmente questa funzionalità.
-Questa direttiva è particolarmente utile per ottimizzare il caricamento di componenti pesanti, moduli o risorse che non sono necessari immediatamente.
+Angular introduce il blocco ~@defer~ a partire dalla versione 17 (stabile dalla v18) per implementare facilmente questa funzionalità.
+Questo blocco è particolarmente utile per ottimizzare il caricamento di componenti, direttive e pipe standalone pesanti che non sono necessari immediatamente.
 
 ** Utilizzo di @defer
 
-La direttiva ~@defer~ permette di ritardare il caricamento di un blocco di template fino al verificarsi di una condizione specifica,
+Il blocco ~@defer~ permette di ritardare il caricamento di un blocco di template fino al verificarsi di una condizione specifica,
 come l'interazione dell'utente o il raggiungimento di un determinato stato.
 
 *** Esempio base
@@ -749,8 +749,11 @@ Angular supporta diversi trigger per il caricamento differito:
 - ~on interaction~: Carica il contenuto quando l'utente interagisce con un elemento (ad esempio, un clic o un tocco).
 - ~on hover~: Carica il contenuto quando l'utente passa il mouse su un elemento.
 - ~on idle~: Carica il contenuto quando il browser è inattivo (dopo il caricamento iniziale della pagina).
-- ~on timer~: Carica il contenuto dopo un determinato ritardo (ad esempio, 2 secondi).
-- ~on immediate~: Carica il contenuto immediatamente dopo il rendering iniziale (utile per testare il comportamento).
+- ~on timer~: Carica il contenuto dopo un determinato ritardo (ad esempio, ~on timer(2s)~ o ~on timer(500ms)~).
+- ~on immediate~: Carica il contenuto subito dopo che il client ha terminato il rendering iniziale, senza bloccarlo.
+- ~when <condizione>~: Carica il contenuto quando un'espressione booleana diventa vera (ad esempio, ~when isVisible()~).
+
+*Nota:* ~on viewport~, ~on interaction~ e ~on hover~ usati senza un riferimento a un elemento (es. ~on interaction(trigger)~) osservano il contenuto del blocco ~@placeholder~, che in questo caso deve avere un solo elemento radice.
 
 *** Esempi avanzati
 
@@ -765,7 +768,7 @@ Angular supporta diversi trigger per il caricamento differito:
 
 2. *Caricamento con ritardo:*
    #+BEGIN_SRC html
-   @defer (on timer(2000)) {
+   @defer (on timer(2s)) {
      <app-heavy-component></app-heavy-component>
    } @placeholder {
      <div>Caricamento tra 2 secondi...</div>
@@ -786,7 +789,7 @@ Angular supporta diversi trigger per il caricamento differito:
 Angular fornisce blocchi aggiuntivi per gestire gli stati del caricamento differito:
 - ~@placeholder~: Definisce un contenuto temporaneo da mostrare durante l'attesa del caricamento.
 - ~@loading~: Definisce un contenuto da mostrare durante il caricamento effettivo (ad esempio, uno spinner).
-- ~@error~: Definisce un contenuto da mostrare in caso di errore durante il caricamento.
+- ~@error~: Definisce un contenuto da mostrare se il caricamento del codice differito (il chunk JavaScript) fallisce.
 
 *Esempio completo:*
 
@@ -804,7 +807,7 @@ Angular fornisce blocchi aggiuntivi per gestire gli stati del caricamento differ
 
 *** Prefetching delle risorse
 
-Angular supporta anche il prefetching delle risorse, che consente di caricare in anticipo i componenti o i moduli necessari,
+Angular supporta anche il prefetching delle risorse, che consente di scaricare in anticipo il codice dei componenti differiti,
 senza renderli immediatamente visibili. Questo è utile per migliorare l'esperienza utente quando prevedi che una risorsa sarà presto necessaria.
 
 *Esempio:*
@@ -823,9 +826,9 @@ senza renderli immediatamente visibili. Questo è utile per migliorare l'esperie
    - Utilizzare ~@defer~ per caricare componenti complessi o pesanti solo quando sono visibili o necessari.
    - *Esempio:* Caricare un grafico o una mappa solo quando l'utente scorre fino a quella sezione.
 
-2. *Moduli lazy-loaded:*
-   - Combinare ~@defer~ con il lazy loading dei moduli per ottimizzare ulteriormente le prestazioni.
-   - *Esempio:* Caricare un modulo di amministrazione solo quando l'utente accede a quella sezione.
+2. *Complementare al lazy loading delle route:*
+   - Il lazy loading delle route (~loadComponent~) divide l'applicazione per pagina; ~@defer~ divide ulteriormente il contenuto *all'interno* di una pagina.
+   - *Esempio:* La pagina di amministrazione viene caricata con ~loadComponent~ e, al suo interno, il pannello delle statistiche avanzate è racchiuso in un ~@defer (on interaction)~.
 
 3. *Risorse esterne:*
    - Utilizzare ~@defer~ per caricare risorse esterne, come video o immagini di grandi dimensioni, solo quando necessario.
@@ -836,21 +839,26 @@ senza renderli immediatamente visibili. Questo è utile per migliorare l'esperie
 - *Prestazioni migliorate:* Riduce il carico iniziale dell'applicazione, migliorando i tempi di caricamento.
 - *Esperienza utente ottimizzata:* Carica solo ciò che è necessario, quando è necessario, evitando rallentamenti.
 - *Flessibilità:* Supporta diversi trigger e stati per adattarsi a vari scenari.
-- *Integrazione con il lazy loading:* Funziona perfettamente con il lazy loading dei moduli per un'ottimizzazione completa.
+- *Integrazione con il lazy loading:* Si combina con il lazy loading delle route (~loadComponent~) per un'ottimizzazione su più livelli.
 
 -----
 
-* Variabili nei Template (@let) (Novità dalla v18, stabile da v19)
+* Variabili nei Template (@let) (Novità dalla v18.1, stabile da v19)
 
 - [[https://angular.dev/guide/templates/variables#using-let][Guida ufficiale Angular]]
 # - [[][Playground]] TODO: creare esempio in projects/playground-signal (feature "let-syntax")
 
 ** Introduzione
 
-A partire dalla versione 18, Angular introduce in developer preview la sintassi ~@let~ per definire variabili direttamente nei template; la sintassi diventa stabile a partire da Angular 19. Questo semplifica la gestione di valori calcolati o complessi all'interno dei template, migliorando la leggibilità e la manutenibilità del codice.
+A partire dalla versione 18.1, Angular introduce in developer preview la sintassi ~@let~ per definire variabili direttamente nei template; la sintassi diventa stabile a partire da Angular 19. Questo semplifica la gestione di valori calcolati o complessi all'interno dei template, migliorando la leggibilità del codice.
 
 ** Utilizzo di @let
 La sintassi ~@let~ permette di definire una variabile all'interno di un blocco di template, che può essere riutilizzata in seguito.
+
+Regole fondamentali:
+- La variabile è *in sola lettura*: non puoi riassegnarla dal template (il suo valore si aggiorna da solo quando cambia l'espressione).
+- È visibile nel blocco in cui è dichiarata e nei blocchi discendenti.
+- Non è "hoisted": devi dichiararla prima di usarla.
 
 *** Esempio di base
 
@@ -875,6 +883,7 @@ La sintassi ~@let~ permette di definire una variabile all'interno di un blocco d
 #+END_SRC
 
 *** Utilizzo con strutture di controllo
+L'esempio usa il control flow ~@if~/~@else~, introdotto nella v17 come alternativa a ~*ngIf~.
 #+BEGIN_SRC html
 @let utente = { nome: "Luca", loggato: true };
 
@@ -888,61 +897,50 @@ La sintassi ~@let~ permette di definire una variabile all'interno di un blocco d
 ** Conclusione: vantaggi di @let
 
 - *Leggibilità:* Riduce la complessità dei template evitando espressioni ripetute.
-- *Manutenibilità:* Centralizza la logica di calcolo direttamente nel template.
+- *Niente ripetizioni:* Evita di ripetere la stessa espressione (anche con la pipe ~async~, che così viene sottoscritta una sola volta).
 - *Flessibilità:* Supporta valori calcolati, condizioni e chiamate a funzioni.
 
 -----
 
 * Template Literals (Novità dalla v19.2)
 
+- [[https://v19.angular.dev/guide/templates/expression-syntax][Guida ufficiale Angular]]
 - [[https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals][MDN]]
-# - [[TODO][Guida ufficiale Angular]]
 # - [[][Playground]] TODO: creare esempio in projects/playground-signal (feature "template-literals")
 
-Dalla versione *Angular 19* puoi utilizzare l'interpolazione delle stringhe tramite backtick all'interno del template del componente.
-
-*Nota:* questa feature è stata introdotta nello specifico in *Angular 19.2* ed è attualmente in *developer preview*: l'API potrebbe subire modifiche prima di diventare stabile. Pur rientrando nel range di versioni coperto dal corso (16→19), va considerata sperimentale.
+Dalla versione *Angular 19.2* puoi utilizzare i template literals (stringhe tra backtick con interpolazione ~${...}~) all'interno delle espressioni del template del componente. La guida ufficiale della v19 li elenca tra i valori letterali supportati, senza etichette di developer preview.
 
 ** Esempio di base
 
-#+BEGIN_SRC typescript
-@Component({
-  selector: 'app-foo',
-  template: `
-    <ul
-      [attr.title]="user.name + ' ' + user.lastname"
-      title="{{ user.name }} {{ user.lastname }}"
-    >
-      <li>{{ user.name }}</li>
-      <li>{{ user.lastname }}</li>
-      <li>Descrizione: {{ user.name }} {{ user.lastname }} ({{ user.age }})</li>
-    </ul>
-  `,
-})
-export class FooComponent {
-  @Input() user: User;
-}
+Gli esempi mostrano un template esterno (~templateUrl~): in un file ~.html~ i backtick non vanno escapati, mentre in un template inline (proprietà ~template~ del decoratore, che è già essa stessa un template literal TypeScript) dovresti escapare con una barra rovesciata sia il backtick sia ~${~.
+
+Prima della v19.2:
+
+#+BEGIN_SRC html
+<!-- Alternativa 1: concatenazione in un property binding -->
+<ul [title]="user().name + ' ' + user().lastname">
+  <li>Descrizione: {{ user().name }} {{ user().lastname }} ({{ user().age }})</li>
+</ul>
+
+<!-- Alternativa 2: più interpolazioni in un attributo -->
+<ul title="{{ user().name }} {{ user().lastname }}">
+  <li>Descrizione: {{ user().name }} {{ user().lastname }} ({{ user().age }})</li>
+</ul>
 #+END_SRC
 
-#+BEGIN_SRC typescript
-@Component({
-  selector: 'app-foo',
-  template: `
-    <ul [title]="\`\${user.name} \${user.lastname}\`">
-      <li>{{ user.name }}</li>
-      <li>{{ user.lastname }}</li>
-      <li>{{ \`Descrizione: \${user.name} \${user.lastname} (\${user.age})\` }}</li>
-    </ul>
-  `,
-})
-export class FooComponent {
-  @Input() user: User;
-}
+Dalla v19.2:
+
+#+BEGIN_SRC html
+<ul [title]="`${user().name} ${user().lastname}`">
+  <li>{{ `Descrizione: ${user().name} ${user().lastname} (${user().age})` }}</li>
+</ul>
 #+END_SRC
+
+In entrambi i casi il componente espone l'utente con ~user = input.required<User>();~.
 
 ** Conclusione
 
-I template literals semplificano l'interpolazione di stringhe complesse direttamente nel template, riducendo la necessità di concatenazioni multiple con ~{{ }}~. Trattandosi di una feature in developer preview (introdotta in Angular 19.2), è utile conoscerla ma va usata con consapevolezza che l'API potrebbe cambiare prima di diventare stabile.
+I template literals semplificano l'interpolazione di stringhe complesse direttamente nel template, riducendo la necessità di concatenazioni con ~+~ o di più interpolazioni ~{{ }}~ affiancate. Sono disponibili dalla v19.2 e usano la stessa sintassi di JavaScript, quindi non richiedono di imparare nulla di nuovo.
 
 -----
 
@@ -952,9 +950,9 @@ I template literals semplificano l'interpolazione di stringhe complesse direttam
 
 ** Introduzione ai Signal
 
-Dalla versione *Angular 16*, è stato introdotto il concetto di *Signal*, una nuova API per la gestione dello stato reattivo. I Signal rappresentano un'alternativa più efficiente e prevedibile rispetto al tradizionale ~RxJS~, semplificando il tracking delle dipendenze e l'aggiornamento della UI.
+Dalla versione *Angular 16* (in developer preview, stabile dalla v17 per ~signal()~ e ~computed()~) è stato introdotto il concetto di *Signal*, una nuova API per la gestione dello stato reattivo. I Signal non sostituiscono ~RxJS~ ma lo affiancano: modellano lo *stato* sincrono dell'applicazione, mentre RxJS resta lo strumento indicato per *eventi* e flussi asincroni (come mostra la sezione sull'interoperabilità più avanti).
 
-A differenza degli `Observable`, i Signal sono *sincroni*, *privi di effetti collaterali* e *tracciano automaticamente le dipendenze*, riducendo la necessità di gestione esplicita delle sottoscrizioni.
+A differenza degli ~Observable~, i Signal hanno sempre un valore corrente, si leggono in modo *sincrono*, la loro lettura non produce effetti collaterali e *tracciano automaticamente le dipendenze*, riducendo la necessità di gestione esplicita delle sottoscrizioni.
 
 ** Perché Signal?
 
@@ -1015,22 +1013,39 @@ price.set(15);
 console.log(total()); // Output: 30 (aggiornato automaticamente)
 #+END_SRC
 
-** Signal e Effetti
+** Signal e Effetti (developer preview in v19)
 Gli *effetti* (~effect()~) sono funzioni che vengono eseguite automaticamente quando uno o più Signal cambiano. Sono utili per eseguire operazioni collaterali, come il logging o l'interazione con API esterne.
+
+Due regole importanti:
+- ~effect()~ va creato in un *injection context* (costruttore, inizializzazione di un campo, oppure passando l'opzione ~injector~).
+- Gli effetti vengono eseguiti in modo *asincrono*, durante la change detection: se modifichi un Signal più volte di seguito, l'effetto viene eseguito una sola volta con l'ultimo valore.
+
+*Nota (v20+):* ~effect()~ è stabile.
 
 *** Esempio di effetto
 #+BEGIN_SRC typescript
-import { signal, effect } from '@angular/core';
+import { Component, effect, signal } from '@angular/core';
 
-const count = signal(0);
+@Component({
+  selector: 'app-effect-demo',
+  template: `<button (click)="incrementTwice()">+2</button>`,
+})
+export class EffectDemoComponent {
+  count = signal(0);
 
-// Effetto che viene eseguito ogni volta che count cambia
-effect(() => {
-  console.log('Count changed:', count());
-});
+  constructor() {
+    // Effetto che viene eseguito ogni volta che count cambia
+    effect(() => {
+      console.log('Count changed:', this.count());
+    });
+  }
 
-count.set(1); // Log: "Count changed: 1"
-count.set(2); // Log: "Count changed: 2"
+  incrementTwice() {
+    this.count.set(1);
+    this.count.set(2);
+    // Un solo log, eseguito dopo: "Count changed: 2"
+  }
+}
 #+END_SRC
 
 ** Integrazione tra Signal e RxJS
@@ -1038,34 +1053,52 @@ Angular fornisce due utility per integrare i Signal con gli Observable:
 - ~toSignal~: Converte un Observable in un Signal.
 - ~toObservable~: Converte un Signal in un Observable.
 
+Come ~effect()~, entrambe le funzioni vanno chiamate in un *injection context* (o con l'opzione ~injector~): per questo gli esempi le usano come inizializzatori di campo di un componente.
+
 *** Conversione da Observable a Signal (toSignal)
 #+BEGIN_SRC typescript
+import { Component } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { interval } from 'rxjs';
 
-const source$ = interval(1000); // Observable che emette un valore ogni secondo
-const count = toSignal(source$, { initialValue: 0 }); // Conversione in Signal
-
-console.log(count()); // Output: 0 (valore iniziale)
-// Dopo 1 secondo: count() sarà 1, dopo 2 secondi: 2, e così via...
+@Component({
+  selector: 'app-timer',
+  template: `<p>Secondi: {{ count() }}</p>`,
+})
+export class TimerComponent {
+  // Observable che emette un valore ogni secondo, convertito in Signal
+  count = toSignal(interval(1000), { initialValue: 0 });
+  // Subito: count() vale 0; dopo 1 secondo vale 0 (prima emissione), poi 1, 2, ...
+  // La subscription viene chiusa automaticamente alla distruzione del componente
+}
 #+END_SRC
 
 *** Conversione da Signal a Observable (toObservable)
 #+BEGIN_SRC typescript
-import { signal } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { toObservable } from '@angular/core/rxjs-interop';
-import { take } from 'rxjs/operators';
 
-const count = signal(0); // Signal con valore iniziale 0
-const count$ = toObservable(count); // Conversione in Observable
+@Component({
+  selector: 'app-counter-log',
+  template: `<button (click)="incrementThreeTimes()">+3</button>`,
+})
+export class CounterLogComponent {
+  count = signal(0);
+  count$ = toObservable(this.count); // Conversione in Observable
 
-count$.pipe(take(3)).subscribe((value) => {
-  console.log('Observable value:', value);
-});
+  constructor() {
+    this.count$.subscribe((value) => console.log('Observable value:', value));
+    // Log iniziale (asincrono): "Observable value: 0"
+  }
 
-count.set(1); // Log: "Observable value: 1"
-count.set(2); // Log: "Observable value: 2"
-count.set(3); // Log: "Observable value: 3"
+  incrementThreeTimes() {
+    this.count.set(1);
+    this.count.set(2);
+    this.count.set(3);
+    // toObservable emette tramite un effect, quindi in modo asincrono:
+    // un solo log con l'ultimo valore, "Observable value: 3"
+  }
+}
 #+END_SRC
 
 
@@ -1115,7 +1148,7 @@ export class ChildComponent {
 #+end_src
 
 *** Limitazioni di @Input() e @Output()
-- *Mancanza di reattività negli input:* Gli input tradizionali non sono reattivi di default. Se il valore cambia, il componente non viene automaticamente aggiornato a meno che tu non utilizzi il change detection.
+- *Stato derivato macchinoso:* quando un ~@Input~ cambia, il template si aggiorna con la normale change detection, ma per calcolare valori *derivati* dall'input devi ricorrere a ~ngOnChanges~ o a un setter. Con ~input()~ basta un ~computed()~.
 - *Verbosità:* Richiede l'uso di decoratori e di ~EventEmitter~ per la gestione degli eventi.
 
 ** Il nuovo approccio: input() basato su Signal e output() semplificato
@@ -1190,7 +1223,7 @@ export class ChildComponent {
 | *Reattività*                 | No                       | Sì                       |
 | *Sintassi*                   | Decoratori               | Funzioni                 |
 | *Integrazione con Signal*    | No                       | Sì                       |
-| *Change Detection*           | Richiede change detection| Automatico               |
+| *Stato derivato*             | ~ngOnChanges~/setter     | ~computed()~             |
 | *Proprietà avanzate*         | No                       | Sì (~required~, ~transform~)  |
 
 | *Caratteristica*             | *@Output()*      | *output()*        |
@@ -1199,23 +1232,24 @@ export class ChildComponent {
 | *Sintassi*                   | Decoratori               | Funzioni                 |
 | *Integrazione con Signal*    | No                       | No                       |
 | *Output semplificati*        | No, usa EventEmitter     | Sì, ~output()~ gestisce l'evento |
-| *Proprietà avanzate*         | No                       | Sì (~alias~)  |
+| *Alias*                      | Sì                       | Sì                       |
+| *Interop RxJS*               | —                        | ~outputFromObservable~, ~outputToObservable~ |
 
 ** Conclusione
-La transizione da ~@Input()~ a ~input()~ e da ~@Output()~ a ~output()~ rappresenta un'evoluzione significativa nella gestione della comunicazione tra componenti in Angular. Gli input basati su Signal offrono maggiore reattività, una sintassi più semplice, una migliore integrazione con il sistema di change detection e nuove proprietà avanzate come ~required~ e ~transform~. Allo stesso modo, la funzione ~output()~ semplifica la gestione degli eventi eliminando la necessità di utilizzare ~EventEmitter~, rendendo il codice più pulito e conciso.
+La transizione da ~@Input()~ a ~input()~ e da ~@Output()~ a ~output()~ rappresenta un'evoluzione significativa nella gestione della comunicazione tra componenti in Angular. Gli input basati su Signal offrono maggiore reattività, una sintassi più semplice, la possibilità di derivare stato con ~computed()~ e nuove proprietà avanzate come ~required~ e ~transform~. Allo stesso modo, la funzione ~output()~ semplifica la gestione degli eventi eliminando la necessità di utilizzare ~EventEmitter~, rendendo il codice più pulito e conciso.
 
 -----
 
-* Two-Way Binding (Model Inputs) (Novità dalla v17, stabile da v19)
+* Two-Way Binding (Model Inputs) (Novità dalla v17.2, stabile da v19)
 
 - [[https://angular.dev/guide/templates/two-way-binding][Guida ufficiale Angular]]
 # - [[][Playground]] TODO: creare esempio in projects/playground-signal (feature "model-inputs")
 
 ** Introduzione
-Angular 17 introduce, in developer preview, una nuova funzionalità chiamata *Model Inputs*, che semplifica il two-way binding senza dover utilizzare la sintassi ~[(ngModel)]~. Questa funzionalità è particolarmente utile per sincronizzare lo stato tra un componente padre e un componente figlio in modo più intuitivo e integrato con i Signal; diventa stabile a partire da Angular 19.
+Angular 17.2 introduce, in developer preview, una nuova funzionalità chiamata *Model Inputs*: la funzione ~model()~ sostituisce la coppia ~@Input() x~ + ~@Output() xChange~ che serviva per supportare il two-way binding ~[(x)]~ sui propri componenti. (Il two-way binding sui campi dei form con ~[(ngModel)]~ è un tema diverso e resta invariato.) La funzionalità diventa stabile a partire da Angular 19.
 
 ** Utilizzo di Model Inputs
-Per utilizzare i Model Inputs, è sufficiente definire una proprietà con la funzione ~model()~ nel componente figlio. Questo permette di sincronizzare automaticamente il valore tra il componente padre e il componente figlio.
+Per utilizzare i Model Inputs, ti basta definire una proprietà con la funzione ~model()~ nel componente figlio: il figlio può leggerla e scriverla come un ~WritableSignal~ e ogni scrittura viene propagata al padre. Nel padre puoi legare con ~[(count)]~ sia una proprietà semplice sia un ~WritableSignal~.
 
 ** Confronto con il vecchio approccio
 
@@ -1326,9 +1360,11 @@ Il decoratore ~@ViewChild~ permette di ottenere un riferimento a un singolo elem
 *** Esempio di ViewChild con Decoratori
 #+begin_src typescript
 import { Component, ViewChild, AfterViewInit } from '@angular/core';
+import { ChildComponent } from './child.component';
 
 @Component({
   selector: 'app-parent',
+  imports: [ChildComponent],
   template: `
     <app-child #child></app-child>
   `,
@@ -1344,24 +1380,26 @@ export class ParentComponent implements AfterViewInit {
 
 *** Esempio di ViewChild con Signals
 #+begin_src typescript
-import { Component, viewChild } from '@angular/core';
+import { Component, computed, viewChild } from '@angular/core';
+import { ChildComponent } from './child.component';
 
 @Component({
   selector: 'app-parent',
+  imports: [ChildComponent],
   template: `
     <app-child #child></app-child>
+    <p>Figlio presente: {{ hasChild() }}</p>
   `,
 })
 export class ParentComponent {
-  childComponent = viewChild('child');
+  childComponent = viewChild<ChildComponent>('child'); // Signal<ChildComponent | undefined>
+
+  // Valore derivato: si aggiorna da solo quando la query viene risolta
+  hasChild = computed(() => this.childComponent() !== undefined);
 
   constructor() {
-    // childComponent sarà undefined finché il componente non sarà inizializzato
+    // Nel costruttore la view non è ancora stata creata
     console.log(this.childComponent()); // undefined
-  }
-
-  ngAfterViewInit() {
-    console.log(this.childComponent()); // Accesso al componente figlio
   }
 }
 #+end_src
@@ -1372,9 +1410,11 @@ Il decoratore ~@ViewChildren~ permette di ottenere un riferimento a più element
 *** Esempio di ViewChildren con Decoratori
 #+begin_src typescript
 import { Component, ViewChildren, QueryList, AfterViewInit } from '@angular/core';
+import { ChildComponent } from './child.component';
 
 @Component({
   selector: 'app-parent',
+  imports: [ChildComponent],
   template: `
     <app-child></app-child>
     <app-child></app-child>
@@ -1393,23 +1433,23 @@ export class ParentComponent implements AfterViewInit {
 
 *** Esempio di ViewChildren con Signals
 #+begin_src typescript
-import { Component, viewChildren } from '@angular/core';
+import { Component, computed, viewChildren } from '@angular/core';
+import { ChildComponent } from './child.component';
 
 @Component({
   selector: 'app-parent',
+  imports: [ChildComponent],
   template: `
     <app-child></app-child>
     <app-child></app-child>
+    <p>Figli trovati: {{ childCount() }}</p>
   `,
 })
 export class ParentComponent {
-  childComponents = viewChildren(ChildComponent);
+  childComponents = viewChildren(ChildComponent); // Signal<readonly ChildComponent[]>
 
-  ngAfterViewInit() {
-    this.childComponents().forEach((child) => {
-      console.log(child); // Accesso a tutti i componenti figli
-    });
-  }
+  // Si aggiorna automaticamente se i figli cambiano (es. dentro un @for o un @if)
+  childCount = computed(() => this.childComponents().length);
 }
 #+end_src
 
@@ -1436,7 +1476,7 @@ Il decoratore ~@ContentChild~ permette di ottenere un riferimento a un singolo e
 
 *** Esempio di ContentChild con Decoratori
 #+begin_src typescript
-import { Component, ContentChild, AfterContentInit } from '@angular/core';
+import { Component, ContentChild, AfterContentInit, ElementRef } from '@angular/core';
 
 @Component({
   selector: 'app-parent',
@@ -1445,7 +1485,7 @@ import { Component, ContentChild, AfterContentInit } from '@angular/core';
   `,
 })
 export class ParentComponent implements AfterContentInit {
-  @ContentChild('projectedContent') projectedElement!: any;
+  @ContentChild('projectedContent') projectedElement?: ElementRef;
 
   ngAfterContentInit() {
     console.log(this.projectedElement); // Accesso all'elemento proiettato
@@ -1455,7 +1495,7 @@ export class ParentComponent implements AfterContentInit {
 
 *** Esempio di ContentChild con Signals
 #+begin_src typescript
-import { Component, contentChild } from '@angular/core';
+import { Component, contentChild, ElementRef } from '@angular/core';
 
 @Component({
   selector: 'app-parent',
@@ -1464,7 +1504,7 @@ import { Component, contentChild } from '@angular/core';
   `,
 })
 export class ParentComponent {
-  projectedElement = contentChild('projectedContent');
+  projectedElement = contentChild<ElementRef>('projectedContent');
 
   constructor() {
     // projectedElement sarà undefined finché il contenuto non sarà inizializzato
@@ -1483,6 +1523,7 @@ Il decoratore ~@ContentChildren~ permette di ottenere un riferimento a più elem
 *** Esempio di ContentChildren con Decoratori
 #+begin_src typescript
 import { Component, ContentChildren, QueryList, AfterContentInit } from '@angular/core';
+import { ChildComponent } from './child.component';
 
 @Component({
   selector: 'app-parent',
@@ -1504,6 +1545,7 @@ export class ParentComponent implements AfterContentInit {
 *** Esempio di ContentChildren con Signals
 #+begin_src typescript
 import { Component, contentChildren } from '@angular/core';
+import { ChildComponent } from './child.component';
 
 @Component({
   selector: 'app-parent',
@@ -1512,7 +1554,11 @@ import { Component, contentChildren } from '@angular/core';
   `,
 })
 export class ParentComponent {
+  // Solo i figli diretti del contenuto proiettato (default: descendants false)
   projectedComponents = contentChildren(ChildComponent);
+
+  // Anche i componenti annidati dentro altri elementi proiettati
+  allProjectedComponents = contentChildren(ChildComponent, { descendants: true });
 }
 #+end_src
 
@@ -1520,174 +1566,251 @@ export class ParentComponent {
 
 - *Reattività*: Come per le view queries, i signals permettono l'aggiornamento automatico del riferimento a elementi proiettati senza bisogno di lifecycle hooks.
 - *Sintassi più concisa*: L’uso dei ~contentChild~ e ~contentChildren~ riduce il boilerplate.
-- *Limitazioni*: A differenza dei decoratori, le Signal Queries non offrono ancora un’opzione equivalente a ~{ descendants: true }~, che permette di selezionare anche gli elementi nidificati.
+- *Stesse opzioni dei decoratori*: anche le Signal Queries supportano ~{ descendants: true }~ e ~{ read: ... }~. I default restano invariati: ~descendants~ è ~false~ per ~contentChildren~/~@ContentChildren~ e ~true~ per ~contentChild~/~@ContentChild~.
 
 ** Conclusione
-I ~Signal Queries~ offrono un modo più elegante e reattivo di lavorare con i contenuti proiettati, riducendo la necessità di lifecycle hooks e rendendo il codice più conciso. Tuttavia, i decoratori rimangono una scelta valida quando serve un controllo più dettagliato, specialmente in contesti complessi dove devi selezionare elementi discendenti con l’opzione ~{ descendants: true }~.
+I ~Signal Queries~ offrono un modo più elegante e reattivo di lavorare con i contenuti proiettati, riducendo la necessità di lifecycle hooks e rendendo il codice più conciso, senza rinunciare alle opzioni dei decoratori come ~{ descendants: true }~. I decoratori restano supportati, ma per il nuovo codice le Signal Queries sono la scelta consigliata.
 
 -----
 
-* Linked Signal (Novità dalla v19)
+* Linked Signal (Novità dalla v19, developer preview)
 
+- [[https://v19.angular.dev/guide/signals/linked-signal][Guida ufficiale Angular]]
 - [[http://localhost:4200/linked-signal][Playground]]
 
 ** Introduzione
-I *Linked Signal* sono una nuova funzionalità introdotta in Angular 19 che permette di creare Signal collegati tra loro, mantenendo una relazione automatica tra stati derivati. Quando il Signal sorgente cambia, tutti i Signal collegati vengono aggiornati automaticamente. Questo è utile per gestire relazioni complesse tra stati in modo reattivo, riducendo la necessità di scrivere codice boilerplate per sincronizzare i valori.
+I *Linked Signal* sono una nuova funzionalità introdotta in Angular 19 (in developer preview) che permette di creare un Signal *scrivibile* il cui valore è derivato da uno o più Signal sorgente. Quando la sorgente cambia, il Linked Signal torna al valore calcolato; nel frattempo puoi modificarlo liberamente con ~set()~ o ~update()~. È utile, ad esempio, per una selezione o una quantità che devono "resettarsi" quando cambia il contesto, ma restare modificabili dall'utente.
+
+*Nota (v20+):* ~linkedSignal~ è stabile.
 
 ** Utilizzo di LinkedSignal
-Per creare un Linked Signal usi la funzione ~linkedSignal~. Questa funzione prende uno o più Signal di input e una funzione che calcola il valore derivato in base a essi.
+Per creare un Linked Signal usi la funzione ~linkedSignal~, in due forme:
+- *forma breve*: ~linkedSignal(() => ...)~, con una funzione di calcolo che legge i Signal di cui ha bisogno;
+- *forma estesa*: ~linkedSignal({ source, computation })~, dove ~computation~ riceve il valore della sorgente e il valore precedente (~previous~), utile quando il nuovo valore dipende da quello vecchio.
 
-*** Esempio di Linked Signal
-#+begin_src typescript
+*** Forma breve
+#+BEGIN_SRC typescript
 import { signal, linkedSignal } from '@angular/core';
 
 const basePrice = signal(100);
 const taxRate = signal(0.2);
 
 // Linked Signal che calcola il prezzo totale includendo le tasse
-const totalPrice = linkedSignal({
-  source: () => ({ price: basePrice(), tax: taxRate() }),
-  computation: (source, previous) => source.price * (1 + source.tax)
-});
+const totalPrice = linkedSignal(() => basePrice() * (1 + taxRate()));
 
 console.log(totalPrice()); // Output: 120
 
-// Modifica il prezzo base
+// Modifica il prezzo base: il Linked Signal viene ricalcolato
 basePrice.set(200);
-console.log(totalPrice()); // Output: 240 (aggiornato automaticamente)
+console.log(totalPrice()); // Output: 240
 
-// Modifica l'aliquota fiscale
-taxRate.set(0.1);
-console.log(totalPrice()); // Output: 220 (aggiornato automaticamente)
-
-// Modifica il prezzo totale
+// Puoi sovrascrivere il valore manualmente...
 totalPrice.set(456);
 console.log(totalPrice()); // Output: 456
-#+end_src
+
+// ...finché una sorgente non cambia di nuovo
+taxRate.set(0.1);
+console.log(totalPrice()); // Output: 220
+#+END_SRC
+
+*** Forma estesa con valore precedente
+#+BEGIN_SRC typescript
+import { signal, linkedSignal } from '@angular/core';
+
+const options = signal(['Small', 'Medium', 'Large']);
+
+// Mantiene la selezione precedente se è ancora tra le opzioni disponibili,
+// altrimenti torna alla prima opzione
+const selected = linkedSignal<string[], string>({
+  source: options,
+  computation: (newOptions, previous) =>
+    previous && newOptions.includes(previous.value) ? previous.value : newOptions[0],
+});
+
+selected.set('Large');
+options.set(['Medium', 'Large', 'XL']);
+console.log(selected()); // Output: "Large" (ancora disponibile)
+
+options.set(['XS', 'S']);
+console.log(selected()); // Output: "XS" (la selezione precedente non esiste più)
+#+END_SRC
 
 ** Differenze con ~computed~ ed ~effect~
 
-Sebbene i *Linked Signal* possano sembrare simili ai metodi ~computed~ ed ~effect~, hanno scopi diversi:
+Sebbene i *Linked Signal* possano sembrare simili a ~computed~ ed ~effect~, hanno scopi diversi:
 
-- ~computed~: Crea un Signal derivato che viene ricalcolato ogni volta che i Signal di cui dipende cambiano. Tuttavia, il suo valore può essere solo letto e non scritto.
+- ~computed~: Crea un Signal derivato che viene ricalcolato quando i Signal di cui dipende cambiano (anche più di uno). Il suo valore può essere solo letto e non scritto.
   - *Esempio*:
-    #+begin_src typescript
+    #+BEGIN_SRC typescript
     const basePrice = signal(100);
     const totalPrice = computed(() => basePrice() * 1.2);
 
     console.log(totalPrice()); // Output: 120
 
-    totalPrice.set(200) // Output: Errore!
-    #+end_src
+    totalPrice.set(200); // Errore di compilazione: la proprietà 'set' non esiste su Signal<number>
+    #+END_SRC
 
-- ~effect~: Serve per eseguire side effect (effetti collaterali) quando uno o più Signal cambiano. Non restituisce alcun valore, ed è utile per eseguire operazioni come il logging o l’aggiornamento di componenti esterni.
-  - *Esempio*:
-    #+begin_src typescript
-    const count = signal(0);
-    effect(() => console.log(`Count: ${count()}`));
+- ~effect~: Serve per eseguire side effect (effetti collaterali) quando uno o più Signal cambiano. Non restituisce alcun valore, ed è utile per operazioni come il logging o l’aggiornamento di componenti esterni. Va creato in un injection context e viene eseguito in modo asincrono (vedi la sezione Signal).
+  - *Esempio* (nel costruttore di un componente):
+    #+BEGIN_SRC typescript
+    count = signal(0);
 
-    count.set(1); // Stampa: "Count: 1"
-    #+end_src
+    constructor() {
+      effect(() => console.log(`Count: ${this.count()}`));
+    }
 
-- ~linkedSignal~: A differenza di ~computed~, calcola e aggiorna immediatamente il suo valore ogni volta che uno dei Signal di input cambia, e può ricevere più Signal in ingresso. Questo lo rende particolarmente utile quando hai bisogno di un valore reattivo che si aggiorni automaticamente e immediatamente, senza dipendere da un accesso esplicito come avviene con ~computed~.
+    increment() {
+      this.count.set(1); // Più tardi, durante la change detection: "Count: 1"
+    }
+    #+END_SRC
+
+- ~linkedSignal~: Come ~computed~ è *lazy* (viene ricalcolato solo quando lo leggi dopo un cambiamento delle sorgenti) e può dipendere da più Signal. La differenza è che è *scrivibile*: puoi modificarlo con ~set()~/~update()~, e torna al valore calcolato quando una sorgente cambia. Rispetto a un ~effect~ che scrive in un ~signal~, evita una scrittura asincrona e un passaggio intermedio con il valore "vecchio".
 
 ** Conclusione
-I *Linked Signal* semplificano la gestione di relazioni complesse tra stati, migliorando la reattività e la manutenibilità del codice. Non sostituiscono completamente né gli ~effect~ né i ~computed~, ma forniscono uno strumento aggiuntivo per costruire logiche reattive in modo più chiaro e conciso. La scelta tra ~linkedSignal~, ~computed~ ed ~effect~ dipende dallo scenario: usa ~linkedSignal~ quando vuoi mantenere uno stato derivato aggiornato automaticamente non appena cambiano i suoi Signal sorgente.
+I *Linked Signal* semplificano la gestione di stati derivati che devono restare modificabili, eliminando il pattern "~effect~ che scrive in un ~signal~". Non sostituiscono né gli ~effect~ né i ~computed~, ma forniscono uno strumento aggiuntivo: usa ~computed~ per valori derivati in sola lettura, ~linkedSignal~ quando il valore derivato deve poter essere sovrascritto e ~effect~ per i side effect verso l'esterno.
 
 -----
 
-* resource(), rxResource() (Novità dalla v19) e httpResource() (Novità dalla v19.2)
+* resource(), rxResource() (Novità dalla v19, experimental) e httpResource() (Novità dalla v19.2, experimental)
 
+- [[https://v19.angular.dev/guide/signals/resource][Guida ufficiale Angular (resource)]]
+- [[https://v19.angular.dev/guide/http/http-resource][Guida ufficiale Angular (httpResource)]]
 - [[http://localhost:4200/http-resource][Playground]]
 
-A partire da Angular 19, sono state introdotte in developer preview due nuove API per gestire il caricamento asincrono dei dati in modo reattivo e idiomatico: `resource()` e `rxResource()`. Successivamente, in Angular 19.2, è stata introdotta come API sperimentale anche `httpResource()`. Questi strumenti permettono di legare in modo naturale il caricamento dei dati alla UI, sfruttando i Signals e integrandosi perfettamente con `@defer`.
+** Introduzione
 
-**resource()**
+A partire da Angular 19 sono state introdotte, come API *experimental*, due nuove funzioni per gestire il caricamento asincrono dei dati in modo reattivo: ~resource()~ e ~rxResource()~. In Angular 19.2 si è aggiunta, sempre come API experimental, ~httpResource()~. Questi strumenti collegano il caricamento dei dati ai Signal: quando cambiano i parametri della richiesta, i dati vengono ricaricati automaticamente e lo stato del caricamento è esposto tramite Signal da usare nel template.
 
-`resource()` è pensata per casi in cui vuoi derivare un valore da una `Promise` (funzione asincrona). Il valore derivato viene esposto come un `Signal` e può essere facilmente utilizzato nei template.
+*Nota (v20+):* ~request~ diventa ~params~, il ~loader~ di ~rxResource~ diventa ~stream~ e ~ResourceStatus~ diventa un'unione di stringhe (~'idle' | 'loading' | 'reloading' | 'resolved' | 'error' | 'local'~).
 
-#+begin_src typescript
+** resource()
+
+~resource()~ è pensata per casi in cui vuoi derivare un valore da una ~Promise~ (funzione asincrona). Il valore viene esposto tramite il Signal ~value~ e può essere facilmente utilizzato nei template.
+
+Senza ~request~ il caricamento viene eseguito una sola volta:
+
+#+BEGIN_SRC typescript
+import { resource } from '@angular/core';
+
 const user = resource({
-  loader: () => fetch('/api/user').then(res => res.json())
+  loader: () => fetch('/api/user').then((res) => res.json() as Promise<User>),
 });
-#+end_src
+#+END_SRC
 
-Utilizzo nel template con `@defer`:
+Con un ~request~ reattivo, la risorsa viene ricaricata ogni volta che cambia il valore restituito da ~request~. Il ~loader~ riceve anche un ~abortSignal~, che annulla la richiesta precedente se ne parte una nuova:
 
-#+begin_src html
-@defer (when user.hasValue()) {
-  <p>{{ user.value()?.name }}</p>
-} @loading {
-  <p>Caricamento...</p>
-} @error {
-  <p>Errore: {{ user.error()?.message }}</p>
-}
-#+end_src
+#+BEGIN_SRC typescript
+import { resource, signal } from '@angular/core';
 
-**rxResource()**
-
-`rxResource()` si basa su `Observable` invece che `Promise`, ed è pensato per chi lavora con RxJS. Permette il ricaricamento automatico quando cambiano i parametri di input.
-
-#+begin_src typescript
 const userId = signal(1);
 
-const user = rxResource({
+const user = resource({
   request: () => userId(),
-  loader: ({ request: id }) => inject(HttpClient).get(`/api/users/${id}`)
+  loader: ({ request: id, abortSignal }) =>
+    fetch(`/api/users/${id}`, { signal: abortSignal }).then((res) => res.json() as Promise<User>),
 });
-#+end_src
 
-**httpResource()**
+userId.set(2); // ← avvia automaticamente un nuovo caricamento
+#+END_SRC
 
-`httpResource()` è una forma specializzata di `rxResource()` pensata per lavorare direttamente con `HttpClient` di Angular. Si basa anch’essa su `Signal` e `Observable`, ma integra al meglio la dependency injection.
+Utilizzo nel template, in base allo stato della risorsa:
 
-#+begin_src typescript
+#+BEGIN_SRC html
+@if (user.isLoading()) {
+  <p>Caricamento...</p>
+} @else if (user.error()) {
+  <p>Errore nel caricamento</p>
+} @else if (user.hasValue()) {
+  <p>{{ user.value().name }}</p>
+}
+#+END_SRC
+
+** rxResource()
+
+~rxResource()~ funziona come ~resource()~, ma il ~loader~ restituisce un ~Observable~ invece di una ~Promise~: è pensata per chi lavora già con RxJS o con servizi che restituiscono Observable. Anche qui il ricaricamento automatico avviene tramite ~request~.
+
+#+BEGIN_SRC typescript
+import { Component, inject, signal } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { rxResource } from '@angular/core/rxjs-interop';
+
+@Component({ /* ... */ })
+export class UserComponent {
+  private http = inject(HttpClient); // ← inject() nel field initializer, non dentro il loader
+
+  userId = signal(1);
+
+  user = rxResource({
+    request: () => this.userId(),
+    loader: ({ request: id }) => this.http.get<User>(`/api/users/${id}`),
+  });
+}
+#+END_SRC
+
+*Attenzione:* il ~loader~ viene eseguito fuori dall'injection context, quindi chiamare ~inject()~ al suo interno genera l'errore NG0203.
+
+** httpResource()
+
+~httpResource()~ è costruita su ~resource()~ e su ~HttpClient~: le richieste passano quindi dagli interceptor configurati. Le passi una funzione che restituisce l'URL (o un oggetto richiesta): ogni Signal letto al suo interno rende la risorsa reattiva, e se la funzione restituisce ~undefined~ la richiesta non parte. Restituisce un ~HttpResourceRef~, che oltre alle proprietà di ~ResourceRef~ espone i Signal ~headers~, ~statusCode~ e ~progress~.
+
+#+BEGIN_SRC typescript
+import { signal } from '@angular/core';
+import { httpResource } from '@angular/common/http';
+
 const postId = signal(42);
 
-const post = httpResource(() => `/api/posts/${postId()}`);
-#+end_src
+const post = httpResource<Post>(() => `/api/posts/${postId()}`);
+#+END_SRC
 
-**Cos'è una ResourceRef**
+** Cos'è una ResourceRef
 
-Ogni chiamata a `resource()`, `rxResource()` o `httpResource()` restituisce un oggetto di tipo `ResourceRef<T>`, dove `T` è il tipo del dato ritornato. Questo oggetto è sia un `Signal<T | undefined>` sia un contenitore di metadati sullo stato corrente della risorsa.
+Ogni chiamata a ~resource()~, ~rxResource()~ o ~httpResource()~ restituisce un oggetto di tipo ~ResourceRef<T>~, dove ~T~ è il tipo del dato ritornato. Questo oggetto *non* è un Signal invocabile: è un contenitore che espone il valore e lo stato della risorsa tramite proprietà Signal e alcuni metodi.
 
-*** Caratteristiche di `ResourceRef`
+*** Caratteristiche di ResourceRef
 
-Un `ResourceRef` espone:
+Signal (si leggono invocandoli):
+- ~value()~ – il valore attuale della risorsa (~undefined~ finché non è disponibile)
+- ~status()~ – lo stato corrente, di tipo ~ResourceStatus~: in v19 è un *enum numerico* con membri ~Idle~, ~Error~, ~Loading~, ~Reloading~, ~Resolved~, ~Local~
+- ~error()~ – l'ultimo errore, se presente (di tipo ~unknown~)
+- ~isLoading()~ – ~true~ mentre la risorsa sta caricando o ricaricando
 
-- `.value()` – legge il valore attuale della risorsa (come un `Signal`)
-- `.status()` – restituisce lo stato corrente della risorsa, un `Signal<ResourceStatus>`: `ResourceStatus` è un *enum numerico* (non un union di stringhe) con membri `Idle, Error, Loading, Reloading, Resolved, Local`
-- `.isLoading()` – `Signal<boolean>`, `true` mentre la risorsa sta caricando o ricaricando
-- `.hasValue()` – `Signal<boolean>`, `true` quando è disponibile un valore risolto
-- `.error()` – se presente, restituisce l’oggetto errore
-- `.reload()` – forza il ricaricamento della risorsa
+Metodi:
+- ~hasValue()~ – ~true~ quando è disponibile un valore (restringe anche il tipo di ~value()~)
+- ~reload()~ – forza il ricaricamento della risorsa
+- ~set(value)~ / ~update(fn)~ – modificano localmente il valore (lo stato diventa ~Local~)
+- ~destroy()~ – interrompe la risorsa e le sue dipendenze reattive
 
 *** Esempio
 
-#+begin_src typescript
-import { ResourceStatus } from '@angular/core';
+#+BEGIN_SRC typescript
+import { Component, effect, resource, ResourceStatus } from '@angular/core';
 
-const user = resource({
-  loader: () => fetch('/api/user').then(res => res.json())
-});
+@Component({ /* ... */ })
+export class UserComponent {
+  user = resource({
+    loader: () => fetch('/api/user').then((res) => res.json() as Promise<User>),
+  });
 
-effect(() => {
-  if (user.status() === ResourceStatus.Error) {
-    console.error('Errore:', user.error());
+  constructor() {
+    effect(() => {
+      if (this.user.status() === ResourceStatus.Error) {
+        console.error('Errore:', this.user.error());
+      }
+    });
   }
-});
-#+end_src
+}
+#+END_SRC
 
-**Quando usare quale funzione**
+** Quando usare quale funzione
 
-Anche `resource()` può essere reattiva: se al posto di un `loader` senza dipendenze fornisci un `request` signal (o una funzione che legge altri Signal), la risorsa viene ricaricata automaticamente ogni volta che il valore osservato cambia. Senza un `request` reattivo, invece, `resource()` esegue il caricamento una sola volta (tipicamente all'avvio).
+Tutte e tre le funzioni sono reattive: ~resource()~ e ~rxResource()~ tramite ~request~, ~httpResource()~ tramite i Signal letti nella funzione che costruisce l'URL. Senza un ~request~, ~resource()~ e ~rxResource()~ eseguono il caricamento una sola volta.
 
-| *Funzione*       | *Input principale*     | *Tipologia dati*   | *Reattività* | *Use-case ideale*                          |
-|-----------------+------------------------+---------------------+------------+----------------------------------------------|
-| `resource()`     | Funzione asincrona      | Promise              | Sì, se usi un `request` signal; altrimenti caricamento singolo | Dati statici o dipendenti da Signal con fetch basato su Promise |
-| `rxResource()`   | Signal + loader (Obs)   | Observable           | Sì         | Chiamate dipendenti da Signal dinamici       |
-| `httpResource()` | Signal + url/template   | Observable (HTTP)    | Sì         | REST API in Angular con parametri dinamici   |
+| *Funzione*       | *Loader restituisce*      | *Reattività*                      | *Import*                    | *Use-case ideale*                                   |
+|------------------+---------------------------+-----------------------------------+-----------------------------+-----------------------------------------------------|
+| ~resource()~     | ~Promise~                 | Tramite ~request~                 | ~@angular/core~             | Caricamenti basati su ~fetch~ o altre API a Promise |
+| ~rxResource()~   | ~Observable~              | Tramite ~request~                 | ~@angular/core/rxjs-interop~ | Servizi esistenti che restituiscono Observable     |
+| ~httpResource()~ | — (usa ~HttpClient~)      | Signal letti nella funzione URL   | ~@angular/common/http~      | Chiamate REST con ~HttpClient~ e interceptor        |
 
 ** Conclusione
 
-Queste API rappresentano un passo importante nella semplificazione della gestione del caricamento dei dati in Angular moderno. Combinate con `@defer`, permettono di ottenere interfacce utente reattive, fluide e ottimizzate, scritte in modo dichiarativo e idiomatico. In sintesi: usa `resource()` per operazioni basate su `Promise` (con o senza un `request` reattivo), `rxResource()` quando lavori già con `Observable` e RxJS, e `httpResource()` come scorciatoia idiomatica per chiamate `HttpClient` con parametri dinamici basati su Signal.
+Queste API rappresentano un passo importante nella semplificazione della gestione del caricamento dei dati in Angular moderno: lo stato del caricamento (valore, errore, caricamento in corso) diventa un insieme di Signal da usare direttamente nel template. In sintesi: usa ~resource()~ per operazioni basate su ~Promise~, ~rxResource()~ quando lavori già con ~Observable~ e RxJS, e ~httpResource()~ come scorciatoia per chiamate ~HttpClient~ con parametri dinamici basati su Signal. Ricorda che in v19 sono API experimental e che nella v20 alcuni nomi sono cambiati.

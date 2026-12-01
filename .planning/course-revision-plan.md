@@ -253,7 +253,7 @@ Tutti i task sono `[MANUALE]`. Va eseguita **prima** di qualunque altra fase ape
     4. `git commit -m "docs: align slides and planning with solutions branch"`
   - **Criterio di accettazione:** `git diff main solutions --stat -- . ':(exclude)projects'` è vuoto.
 
-- [ ] **6.4** [MANUALE] — *Verifica `main`*: build e smoke test.
+- [x] **6.4** [MANUALE] — *Verifica `main`*: build e smoke test.
   - **Branch:** `main`.
   - **Azione:**
     1. `npx ng build --configuration development`
@@ -264,7 +264,7 @@ Tutti i task sono `[MANUALE]`. Va eseguita **prima** di qualunque altra fase ape
     errori in console. Fanno eccezione gli errori intenzionali degli esercizi, per esempio
     `onArticleAdded()` di `linked-signal` che lancia "Method not implemented" al click.
 
-- [ ] **6.5** [MANUALE] — *Rebase `solutions`*: ribasare `solutions` su `main`.
+- [x] **6.5** [MANUALE] — *Rebase `solutions`*: ribasare `solutions` su `main`.
   - **Branch:** `solutions`.
   - **Azione:** `git checkout solutions && git rebase main`. I commit di sola documentazione
     diventano vuoti: se git li segnala, eliminali con `git rebase --skip`. In caso di conflitti
@@ -275,7 +275,7 @@ Tutti i task sono `[MANUALE]`. Va eseguita **prima** di qualunque altra fase ape
     - `git diff main solutions --stat` elenca solo file sotto `projects/`.
     - `npx ng build --configuration development` passa.
 
-- [ ] **6.6** [MANUALE] — *Push*: pubblicare `main` e `solutions` su entrambi i remote.
+- [x] **6.6** [MANUALE] — *Push*: pubblicare `main` e `solutions` su entrambi i remote.
   - **Branch:** `main`, `solutions`.
   - **Azione:**
     1. `git push origin main && git push github main` (fast-forward: `origin/main` è antenato di `main`).
@@ -293,7 +293,7 @@ procedura D16. Sotto-sezioni nell'ordine in cui compaiono in `slides.org`.
 
 ### 7.1 — Componenti Standalone
 
-- [ ] **7.1.1** [TESTO] — *Componenti Standalone › titolo e Introduzione*: correggere la versione di introduzione.
+- [x] **7.1.1** [TESTO] — *Componenti Standalone › titolo e Introduzione*: correggere la versione di introduzione.
   - **Problema:** il titolo dice "(Novità dalla v16)" e l'introduzione "In Angular 16 è stata
     introdotta...". I componenti standalone sono nati in developer preview nella v14 e sono
     stabili dalla v15.
@@ -304,19 +304,19 @@ procedura D16. Sotto-sezioni nell'ordine in cui compaiono in `slides.org`.
       e "Approccio con componenti standalone (Angular >= 16)" → "Approccio con componenti standalone (Angular ≥ 15)".
   - **Criterio di accettazione:** nella sezione non ci sono più riferimenti a v16 come versione di introduzione.
 
-- [ ] **7.1.2** [TESTO] — *Componenti Standalone › snippet*: aggiungere le virgole mancanti dopo `imports: [...]`.
+- [x] **7.1.2** [TESTO] — *Componenti Standalone › snippet*: aggiungere le virgole mancanti dopo `imports: [...]`.
   - **Problema:** in "Approccio con componenti standalone" (`ButtonComponent`) e in
     "** Componenti Standalone" (`MyComponent`) manca la virgola tra `imports: [...]` e la
     proprietà successiva: errore di sintassi.
   - **Criterio di accettazione:** entrambi gli snippet passano la procedura D16.
 
-- [ ] **7.1.3** [TESTO] — *Componenti Standalone › ButtonComponent*: completare gli import.
+- [x] **7.1.3** [TESTO] — *Componenti Standalone › ButtonComponent*: completare gli import.
   - **Problema:** lo snippet usa `FormGroup` e `FormControl` ma importa solo `ReactiveFormsModule`.
     Inoltre `@Input() icon!: string;` è corretto, ma lo snippet non compila per il problema di 7.1.2.
   - **Azione:** `import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';`
   - **Criterio di accettazione:** lo snippet passa la procedura D16 (con stub per `FooService` e i moduli Material).
 
-- [ ] **7.1.4** [TESTO] — *Componenti Standalone › "** Componenti Standalone", "*** Direttive Standalone", "*** Pipe Standalone", "*** Esempio di utilizzo"*: rendere il testo coerente con il default della v19.
+- [x] **7.1.4** [TESTO] — *Componenti Standalone › "** Componenti Standalone", "*** Direttive Standalone", "*** Pipe Standalone", "*** Esempio di utilizzo"*: rendere il testo coerente con il default della v19.
   - **Problema:** "viene definito come tale tramite la proprietà ~standalone: true~" contraddice
     la nota della v19.
   - **Azione:** riformula così: "Fino alla v18 un componente standalone si dichiarava con
@@ -325,13 +325,13 @@ procedura D16. Sotto-sezioni nell'ordine in cui compaiono in `slides.org`.
   - **Criterio di accettazione:** nessuna frase della sezione afferma che `standalone: true` sia
     necessario in v19.
 
-- [ ] **7.1.5** [TESTO] — *Fuori dalla sezione Standalone*: rimuovere `standalone: true` dagli snippet delle altre sezioni.
+- [x] **7.1.5** [TESTO] — *Fuori dalla sezione Standalone*: rimuovere `standalone: true` dagli snippet delle altre sezioni.
   - **Problema:** il corso è allineato alla v19, dove il flag è ridondante. Occorrenze in
     *Directive Composition API* (5) e *Lazy-loading Components* (2).
   - **Criterio di accettazione:** `grep -n "standalone: true" slides.org` restituisce solo righe
     della sezione "Componenti Standalone".
 
-- [ ] **7.1.6** [TESTO] — *Componenti Standalone › "Componenti, direttive e pipe standalone: una distinzione importante" e "Perché questa differenza?"*: correggere la spiegazione su direttive e pipe.
+- [x] **7.1.6** [TESTO] — *Componenti Standalone › "Componenti, direttive e pipe standalone: una distinzione importante" e "Perché questa differenza?"*: correggere la spiegazione su direttive e pipe.
   - **Problema:** "non necessitano di importare la proprietà ~imports~... non hanno dipendenze"
     è impreciso. `@Directive` e `@Pipe` **non hanno** una proprietà `imports`: non avendo un
     template, non devono dichiarare dipendenze di template. Possono però avere dipendenze
@@ -340,7 +340,7 @@ procedura D16. Sotto-sezioni nell'ordine in cui compaiono in `slides.org`.
   - **Criterio di accettazione:** il testo non afferma più che direttive e pipe "non hanno
     dipendenze" e cita la DI.
 
-- [ ] **7.1.7** [TESTO] — *Componenti Standalone › "forRoot e forChild"*: completare gli import negli snippet.
+- [x] **7.1.7** [TESTO] — *Componenti Standalone › "forRoot e forChild"*: completare gli import negli snippet.
   - **Problema:** nello snippet *Routing* `withComponentInputBinding` è usato senza import.
     Lo snippet importa `./app.routes` mentre il file è `main.ts` (il percorso corretto è
     `./app/app.routes`, coerente con lo snippet `app.config.ts`).
@@ -351,11 +351,11 @@ procedura D16. Sotto-sezioni nell'ordine in cui compaiono in `slides.org`.
 
 ### 7.2 — Directive Composition API
 
-- [ ] **7.2.1** [TESTO] — *Directive Composition API › Introduzione*: applicare D9.
+- [x] **7.2.1** [TESTO] — *Directive Composition API › Introduzione*: applicare D9.
   - **Azione:** aggiungi la frase D9 dopo "A partire da Angular 15...". Il titolo resta "(Novità dalla v15)".
   - **Criterio di accettazione:** la frase D9 è presente.
 
-- [ ] **7.2.2** [TESTO] — *Directive Composition API › tabella "Differenza tra hostDirectives ed extends"*: correggere la riga "Eredita input/output".
+- [x] **7.2.2** [TESTO] — *Directive Composition API › tabella "Differenza tra hostDirectives ed extends"*: correggere la riga "Eredita input/output".
   - **Problema:** la tabella dice che con `extends` gli input/output "No (deve essere ridefinito)".
     In Angular la classe figlia **eredita** input, output e host binding della classe base decorata.
   - **Azione:** riga corretta: `extends` → "Sì (ereditati dalla classe base)";
@@ -363,13 +363,13 @@ procedura D16. Sotto-sezioni nell'ordine in cui compaiono in `slides.org`.
     della sotto-sezione, se la contraddice.
   - **Criterio di accettazione:** tabella e testo sono coerenti con il comportamento reale.
 
-- [ ] **7.2.3** [TESTO] — *Directive Composition API › "Cosa succede se non vengono dichiarati?"*: correggere l'affermazione sugli errori.
+- [x] **7.2.3** [TESTO] — *Directive Composition API › "Cosa succede se non vengono dichiarati?"*: correggere l'affermazione sugli errori.
   - **Problema:** "Angular non genererà errori, ma semplicemente ignorerà tali proprietà" è falso.
     Fare binding nel template a un input non esposto produce un errore di compilazione
     (NG8002 "Can't bind to 'x' since it isn't a known property").
   - **Criterio di accettazione:** il testo spiega che il binding a input non esposti è un errore di compilazione.
 
-- [ ] **7.2.4** [TESTO] — *Directive Composition API › "Quando NON usare hostDirectives"*: aggiornare il riferimento a `*ngIf`/`*ngFor`.
+- [x] **7.2.4** [TESTO] — *Directive Composition API › "Quando NON usare hostDirectives"*: aggiornare il riferimento a `*ngIf`/`*ngFor`.
   - **Azione:** sostituisci "usa invece una direttiva strutturale (=*ngIf=, =*ngFor=)" con
     "modifica il template del componente (ad esempio con il control flow ~@if~/~@for~ introdotto
     nella v17) o usa una direttiva strutturale".
@@ -377,7 +377,7 @@ procedura D16. Sotto-sezioni nell'ordine in cui compaiono in `slides.org`.
 
 ### 7.3 — Lazy-loading Components
 
-- [ ] **7.3.1** [TESTO] — *Lazy-loading Components › titolo, Introduzione, Conclusione*: correggere la versione.
+- [x] **7.3.1** [TESTO] — *Lazy-loading Components › titolo, Introduzione, Conclusione*: correggere la versione.
   - **Problema:** "A partire da Angular 17" e "Prima di Angular 17 si usavano ViewContainerRef e
     ComponentFactoryResolver" sono errati:
     - `ViewContainerRef.createComponent(Classe)` esiste dalla v13, quando `ComponentFactoryResolver`
@@ -394,7 +394,7 @@ procedura D16. Sotto-sezioni nell'ordine in cui compaiono in `slides.org`.
 
 ### 7.4 — afterRender, afterNextRender e DestroyRef
 
-- [ ] **7.4.1** [TESTO] — *afterRender... › titolo e Introduzione*: correggere la stabilità.
+- [x] **7.4.1** [TESTO] — *afterRender... › titolo e Introduzione*: correggere la stabilità.
   - **Problema:** il titolo dice "stabile da v17". In Angular 19.2 `afterRender` e `afterNextRender`
     sono `@developerPreview` (verificato in `node_modules/@angular/core/index.d.ts`). Sono stati
     introdotti nella v16.2.
@@ -403,14 +403,14 @@ procedura D16. Sotto-sezioni nell'ordine in cui compaiono in `slides.org`.
     - Nell'introduzione aggiungi: `*Nota (v20+):* ~afterRender~ è stato rinominato ~afterEveryRender~ e, insieme ad ~afterNextRender~, è diventato stabile.`
   - **Criterio di accettazione:** titolo e nota presenti; nessuna occorrenza di "stabile da v17" nella sezione.
 
-- [ ] **7.4.2** [TESTO] — *afterRender... › "Esempio pratico di afterRender e afterNextRender"*: correggere il tipo del signal.
+- [x] **7.4.2** [TESTO] — *afterRender... › "Esempio pratico di afterRender e afterNextRender"*: correggere il tipo del signal.
   - **Problema:** `count: Signal<number> = signal(0);` seguito da `this.count.set(...)` non compila:
     `Signal` non ha `set`. L'import `effect` non è usato.
   - **Azione:** `count = signal(0);` (inferisce `WritableSignal<number>`); usa
     `this.count.update(v => v + 1)`; rimuovi `effect` e `Signal` dagli import.
   - **Criterio di accettazione:** procedura D16.
 
-- [ ] **7.4.3** [TESTO] — *afterRender... › definizioni e tabella "Confronto con i Lifecycle Hooks tradizionali"*: precisare la semantica.
+- [x] **7.4.3** [TESTO] — *afterRender... › definizioni e tabella "Confronto con i Lifecycle Hooks tradizionali"*: precisare la semantica.
   - **Problema:**
     - `afterRender` non è legato al template del singolo componente: viene eseguito dopo **ogni**
       render dell'applicazione.
@@ -421,7 +421,7 @@ procedura D16. Sotto-sezioni nell'ordine in cui compaiono in `slides.org`.
     `afterRender`/`afterNextRender` della tabella; aggiungi una riga sull'SSR.
   - **Criterio di accettazione:** le definizioni riflettono "ogni render dell'applicazione" e "prossimo render, una volta".
 
-- [ ] **7.4.4** [TESTO] — *afterRender... › "Vantaggi di DestroyRef" e tabella "Confronto tra ngOnDestroy e DestroyRef"*: correggere l'affermazione sui servizi.
+- [x] **7.4.4** [TESTO] — *afterRender... › "Vantaggi di DestroyRef" e tabella "Confronto tra ngOnDestroy e DestroyRef"*: correggere l'affermazione sui servizi.
   - **Problema:** "~ngOnDestroy~ è disponibile solo nei componenti o direttive" e la riga
     "Può essere usato nei servizi: No" sono falsi. Anche i servizi possono implementare
     `ngOnDestroy`, che viene invocato quando l'injector viene distrutto.
@@ -432,7 +432,7 @@ procedura D16. Sotto-sezioni nell'ordine in cui compaiono in `slides.org`.
 
 ### 7.5 — Content Projection
 
-- [ ] **7.5.1** [TESTO] — *Content Projection › titolo, Introduzione, "Default Value...", Conclusione*: correggere la versione del contenuto di fallback.
+- [x] **7.5.1** [TESTO] — *Content Projection › titolo, Introduzione, "Default Value...", Conclusione*: correggere la versione del contenuto di fallback.
   - **Problema:** il contenuto di default di `<ng-content>` è stato introdotto in **Angular 18**, non nella v16.
   - **Azione:**
     - Titolo: `* Content Projection (<ng-content>) (fallback content dalla v18)`. Conforme a D13
@@ -445,13 +445,13 @@ procedura D16. Sotto-sezioni nell'ordine in cui compaiono in `slides.org`.
 
 ### 7.6 — Deferred Loading (@defer)
 
-- [ ] **7.6.1** [TESTO] — *Deferred Loading › titolo*: indicare la stabilità.
+- [x] **7.6.1** [TESTO] — *Deferred Loading › titolo*: indicare la stabilità.
   - **Azione:** `* Deferred Loading (@defer) (Novità dalla v17, stabile da v18)`. Nell'introduzione,
     "introduce la direttiva ~@defer~" → "introduce il blocco ~@defer~": non è una direttiva.
     Applica lo stesso termine in tutta la sezione.
   - **Criterio di accettazione:** nessuna occorrenza di "direttiva @defer"/"direttiva ~@defer~".
 
-- [ ] **7.6.2** [TESTO] — *Deferred Loading › "Trigger disponibili"*: completare e correggere l'elenco dei trigger.
+- [x] **7.6.2** [TESTO] — *Deferred Loading › "Trigger disponibili"*: completare e correggere l'elenco dei trigger.
   - **Problema:**
     - manca ~when <condizione>~, usato più avanti nella sezione resource;
     - ~on immediate~ è descritto come "utile per testare" (in realtà carica subito dopo il render
@@ -463,7 +463,7 @@ procedura D16. Sotto-sezioni nell'ordine in cui compaiono in `slides.org`.
     `on timer(2s)` nell'esempio "Caricamento con ritardo".
   - **Criterio di accettazione:** sette trigger documentati, con la nota sul placeholder.
 
-- [ ] **7.6.3** [TESTO] — *Deferred Loading › "Casi d'uso pratici" punto 2 e Conclusione*: correggere il riferimento ai moduli lazy-loaded.
+- [x] **7.6.3** [TESTO] — *Deferred Loading › "Casi d'uso pratici" punto 2 e Conclusione*: correggere il riferimento ai moduli lazy-loaded.
   - **Problema:** ~@defer~ differisce componenti, direttive e pipe **standalone** usati nel
     blocco; non carica NgModule né route ("caricare un modulo di amministrazione" è errato).
   - **Azione:** riscrivi il punto 2 come "Complementare al lazy loading delle route
@@ -473,11 +473,11 @@ procedura D16. Sotto-sezioni nell'ordine in cui compaiono in `slides.org`.
 
 ### 7.7 — Variabili nei Template (@let)
 
-- [ ] **7.7.1** [TESTO] — *@let › titolo e Introduzione*: precisare la versione.
+- [x] **7.7.1** [TESTO] — *@let › titolo e Introduzione*: precisare la versione.
   - **Azione:** `* Variabili nei Template (@let) (Novità dalla v18.1, stabile da v19)`; allinea l'introduzione.
   - **Criterio di accettazione:** titolo e introduzione citano 18.1.
 
-- [ ] **7.7.2** [TESTO] — *@let › "Utilizzo di @let" e "Conclusione: vantaggi di @let"*: aggiungere le regole e correggere il vantaggio "Manutenibilità".
+- [x] **7.7.2** [TESTO] — *@let › "Utilizzo di @let" e "Conclusione: vantaggi di @let"*: aggiungere le regole e correggere il vantaggio "Manutenibilità".
   - **Problema:** mancano le regole fondamentali:
     - la variabile è in sola lettura (non riassegnabile dal template);
     - è visibile nel blocco in cui è dichiarata e nei discendenti;
@@ -492,7 +492,7 @@ procedura D16. Sotto-sezioni nell'ordine in cui compaiono in `slides.org`.
 
 ### 7.8 — Template Literals
 
-- [ ] **7.8.1** [TESTO] — *Template Literals › Nota e Conclusione*: verificare e correggere lo stato "developer preview".
+- [x] **7.8.1** [TESTO] — *Template Literals › Nota e Conclusione*: verificare e correggere lo stato "developer preview".
   - **Problema:** la nota (aggiunta in 2.4) e la conclusione affermano che la feature è in
     developer preview. Le fonti consultate (blog 19.2 della community, changelog) non riportano
     etichette di stabilità.
@@ -504,11 +504,11 @@ procedura D16. Sotto-sezioni nell'ordine in cui compaiono in `slides.org`.
     3. Correggi anche "Dalla versione *Angular 19*" → "Dalla versione *Angular 19.2*".
   - **Criterio di accettazione:** l'affermazione sulla stabilità corrisponde alla fonte ufficiale, riportata nel commit.
 
-- [ ] **7.8.2** [TESTO] — *Template Literals › link*: sostituire il link commentato `[[TODO][Guida ufficiale Angular]]`.
+- [x] **7.8.2** [TESTO] — *Template Literals › link*: sostituire il link commentato `[[TODO][Guida ufficiale Angular]]`.
   - **Azione:** link alla pagina individuata in 7.8.1 (D14), non più commentato.
   - **Criterio di accettazione:** link attivo che risponde HTTP 200.
 
-- [ ] **7.8.3** [TESTO] — *Template Literals › "Esempio di base"*: rendere leggibili gli snippet prima/dopo.
+- [x] **7.8.3** [TESTO] — *Template Literals › "Esempio di base"*: rendere leggibili gli snippet prima/dopo.
   - **Problema:**
     - il primo snippet mette sullo stesso `<ul>` sia `[attr.title]` sia `title` (binding duplicato);
     - il secondo usa backtick escapati dentro il template TS (`\`\${...}\``), poco leggibile e
@@ -523,14 +523,14 @@ procedura D16. Sotto-sezioni nell'ordine in cui compaiono in `slides.org`.
 
 ### 7.9 — Signal
 
-- [ ] **7.9.1** [TESTO] — *Signal › Introduzione*: indicare lo stato di `effect()`.
+- [x] **7.9.1** [TESTO] — *Signal › Introduzione*: indicare lo stato di `effect()`.
   - **Problema:** il titolo "stabile da v17" vale per `signal`/`computed`. `effect` in 19.2 è ancora `@developerPreview`.
   - **Azione:**
     - Nella sotto-sezione "Signal e Effetti" aggiungi "(developer preview in v19)".
     - Aggiungi `*Nota (v20+):* ~effect()~ è stabile.`
   - **Criterio di accettazione:** stato di `effect` dichiarato.
 
-- [ ] **7.9.2** [TESTO] — *Signal › "Esempio di effetto"*: injection context ed esecuzione asincrona.
+- [x] **7.9.2** [TESTO] — *Signal › "Esempio di effetto"*: injection context ed esecuzione asincrona.
   - **Problema:**
     - `effect()` chiamato a livello di modulo fallisce: richiede un injection context, cioè il
       costruttore, un field initializer o l'opzione `injector`;
@@ -541,7 +541,7 @@ procedura D16. Sotto-sezioni nell'ordine in cui compaiono in `slides.org`.
     Aggiungi una frase sull'esecuzione asincrona.
   - **Criterio di accettazione:** procedura D16; i commenti descrivono un solo log con l'ultimo valore.
 
-- [ ] **7.9.3** [TESTO] — *Signal › "Conversione da Observable a Signal (toSignal)" e "...(toObservable)"*: injection context e asincronia.
+- [x] **7.9.3** [TESTO] — *Signal › "Conversione da Observable a Signal (toSignal)" e "...(toObservable)"*: injection context e asincronia.
   - **Problema:**
     - `toSignal` e `toObservable` richiedono un injection context (o l'opzione `injector`);
     - `toObservable` emette in modo asincrono tramite un effect: i tre `set` consecutivi non
@@ -550,7 +550,7 @@ procedura D16. Sotto-sezioni nell'ordine in cui compaiono in `slides.org`.
     `toObservable` indica che, dopo `set` sincroni consecutivi, viene emesso solo l'ultimo valore.
   - **Criterio di accettazione:** procedura D16; commenti coerenti con il comportamento.
 
-- [ ] **7.9.4** [TESTO] — *Signal › "Introduzione ai Signal"*: ridimensionare il confronto con RxJS.
+- [x] **7.9.4** [TESTO] — *Signal › "Introduzione ai Signal"*: ridimensionare il confronto con RxJS.
   - **Problema:**
     - "alternativa più efficiente e prevedibile rispetto al tradizionale ~RxJS~" è un'affermazione
       eccessiva: signal e RxJS sono complementari (la sezione stessa mostra l'interop);
@@ -562,14 +562,14 @@ procedura D16. Sotto-sezioni nell'ordine in cui compaiono in `slides.org`.
 
 ### 7.10 — input() e output()
 
-- [ ] **7.10.1** [TESTO] — *input() e output() › "Limitazioni di @Input() e @Output()"*: correggere la descrizione della reattività.
+- [x] **7.10.1** [TESTO] — *input() e output() › "Limitazioni di @Input() e @Output()"*: correggere la descrizione della reattività.
   - **Problema:** "Se il valore cambia, il componente non viene automaticamente aggiornato a meno
     che tu non utilizzi il change detection" è falso: il template si aggiorna con la change
     detection. Il limite reale è che lo **stato derivato** da un `@Input` richiede `ngOnChanges`
     o un setter, mentre con `input()` basta `computed()`.
   - **Criterio di accettazione:** il punto elenco descrive il limite dello stato derivato.
 
-- [ ] **7.10.2** [TESTO] — *input() e output() › tabelle di confronto*: correggere le righe errate.
+- [x] **7.10.2** [TESTO] — *input() e output() › tabelle di confronto*: correggere le righe errate.
   - **Problema:**
     - tabella input: la riga "Change Detection: Richiede change detection / Automatico" è fuorviante;
     - tabella output: "Proprietà avanzate: @Output No / output() Sì (~alias~)" è errato, perché
@@ -582,7 +582,7 @@ procedura D16. Sotto-sezioni nell'ordine in cui compaiono in `slides.org`.
 
 ### 7.11 — Two-Way Binding (Model Inputs)
 
-- [ ] **7.11.1** [TESTO] — *Two-Way Binding › titolo e Introduzione*: correggere versione e inquadramento.
+- [x] **7.11.1** [TESTO] — *Two-Way Binding › titolo e Introduzione*: correggere versione e inquadramento.
   - **Problema:**
     - `model()` è della v17.2;
     - "semplifica il two-way binding senza dover utilizzare la sintassi ~[(ngModel)]~" è
@@ -596,7 +596,7 @@ procedura D16. Sotto-sezioni nell'ordine in cui compaiono in `slides.org`.
 
 ### 7.12 — View Queries e Content Queries
 
-- [ ] **7.12.1** [TESTO] — *View Queries › esempi*: aggiungere `imports` e i tipi.
+- [x] **7.12.1** [TESTO] — *View Queries › esempi*: aggiungere `imports` e i tipi.
   - **Problema:**
     - gli esempi usano `<app-child>` senza `imports: [ChildComponent]`, che è necessario in v19
       con i componenti standalone;
@@ -605,7 +605,7 @@ procedura D16. Sotto-sezioni nell'ordine in cui compaiono in `slides.org`.
     (o `viewChild(ChildComponent)`).
   - **Criterio di accettazione:** procedura D16 (con `ChildComponent` stub).
 
-- [ ] **7.12.2** [TESTO] — *View Queries › "Differenze e Vantaggi" ed esempi signal*: rendere coerenti testo ed esempi.
+- [x] **7.12.2** [TESTO] — *View Queries › "Differenze e Vantaggi" ed esempi signal*: rendere coerenti testo ed esempi.
   - **Problema:** il testo dice "senza necessità di lifecycle hooks come ~ngAfterViewInit~", ma
     gli esempi signal usano proprio `ngAfterViewInit`.
   - **Azione:** negli esempi signal sostituisci `ngAfterViewInit` con un `computed()` derivato
@@ -613,7 +613,7 @@ procedura D16. Sotto-sezioni nell'ordine in cui compaiono in `slides.org`.
     costruttore per mostrare `undefined`.
   - **Criterio di accettazione:** gli esempi signal non usano `ngAfterViewInit`.
 
-- [ ] **7.12.3** [TESTO] — *Content Queries › "Differenze e Vantaggi" e Conclusione*: correggere l'affermazione su `descendants`.
+- [x] **7.12.3** [TESTO] — *Content Queries › "Differenze e Vantaggi" e Conclusione*: correggere l'affermazione su `descendants`.
   - **Problema:** "le Signal Queries non offrono ancora un'opzione equivalente a
     ~{ descendants: true }~" è falso: `contentChildren(Locator, { descendants: true })` è
     supportato (verificato nel `.d.ts` 19.2).
@@ -624,19 +624,19 @@ procedura D16. Sotto-sezioni nell'ordine in cui compaiono in `slides.org`.
       `true` per `contentChild`/`@ContentChild`.
   - **Criterio di accettazione:** nessuna affermazione che le signal query non supportino `descendants`.
 
-- [ ] **7.12.4** [TESTO] — *Content Queries › esempi*: tipizzare.
+- [x] **7.12.4** [TESTO] — *Content Queries › esempi*: tipizzare.
   - **Azione:** `@ContentChild('projectedContent') projectedElement!: any;` →
     `projectedElement?: ElementRef;`; `contentChild('projectedContent')` → `contentChild<ElementRef>('projectedContent')`.
   - **Criterio di accettazione:** nessun `any` negli snippet della sezione.
 
 ### 7.13 — Linked Signal e resource
 
-- [ ] **7.13.1** [TESTO] — *Linked Signal › titolo e Introduzione*: indicare la developer preview.
+- [x] **7.13.1** [TESTO] — *Linked Signal › titolo e Introduzione*: indicare la developer preview.
   - **Azione:** titolo `* Linked Signal (Novità dalla v19, developer preview)` (D13); aggiungi
     `*Nota (v20+):* ~linkedSignal~ è stabile.`
   - **Criterio di accettazione:** stato dichiarato nel titolo.
 
-- [ ] **7.13.2** [TESTO] — *Linked Signal › "Differenze con computed ed effect"*: correggere il confronto con `computed`.
+- [x] **7.13.2** [TESTO] — *Linked Signal › "Differenze con computed ed effect"*: correggere il confronto con `computed`.
   - **Problema:** "~linkedSignal~ ... calcola e aggiorna immediatamente ... senza dipendere da un
     accesso esplicito come avviene con ~computed~" è errato:
     - `linkedSignal` è lazy come `computed`;
@@ -649,7 +649,7 @@ procedura D16. Sotto-sezioni nell'ordine in cui compaiono in `slides.org`.
     anche l'esempio `effect` della stessa sotto-sezione come in 7.9.2.
   - **Criterio di accettazione:** il confronto si basa sulla scrivibilità; nessuna affermazione su "aggiornamento immediato".
 
-- [ ] **7.13.3** [TESTO] — *Linked Signal › "Esempio di Linked Signal"*: mostrare forma breve e uso di `previous`.
+- [x] **7.13.3** [TESTO] — *Linked Signal › "Esempio di Linked Signal"*: mostrare forma breve e uso di `previous`.
   - **Problema:** l'esempio dichiara `previous` senza usarlo e non mostra la forma breve
     `linkedSignal(() => ...)`. Gli esercizi del playground le richiedono entrambe.
   - **Azione:** aggiungi un primo snippet con la forma breve. Nell'esempio con `source`/`computation`,
@@ -657,7 +657,7 @@ procedura D16. Sotto-sezioni nell'ordine in cui compaiono in `slides.org`.
     sorgente è `null`).
   - **Criterio di accettazione:** due snippet, entrambi verificati con D16.
 
-- [ ] **7.13.4** [TESTO] — *resource... › Introduzione e Conclusione*: correggere lo stato delle API e il legame con `@defer`.
+- [x] **7.13.4** [TESTO] — *resource... › Introduzione e Conclusione*: correggere lo stato delle API e il legame con `@defer`.
   - **Problema:**
     - `resource`/`rxResource` sono `@experimental` in 19.x, non "developer preview";
     - "integrandosi perfettamente con ~@defer~" è fuorviante (vedi 7.13.5).
@@ -667,7 +667,7 @@ procedura D16. Sotto-sezioni nell'ordine in cui compaiono in `slides.org`.
     - Aggiungi `*Nota (v20+):* ~request~ diventa ~params~, il ~loader~ di ~rxResource~ diventa ~stream~ e ~ResourceStatus~ diventa un'unione di stringhe (~'idle' | 'loading' | ...~).`
   - **Criterio di accettazione:** nessuna occorrenza di "developer preview" riferita a resource; nota v20+ presente.
 
-- [ ] **7.13.5** [TESTO] — *resource... › "Utilizzo nel template con @defer"*: sostituire con il controllo dello stato.
+- [x] **7.13.5** [TESTO] — *resource... › "Utilizzo nel template con @defer"*: sostituire con il controllo dello stato.
   - **Problema:**
     - `@loading` e `@error` di `@defer` riguardano il caricamento del chunk JS, non lo stato della resource;
     - `user.error()?.message` non compila (`error()` è `unknown`).
@@ -676,7 +676,7 @@ procedura D16. Sotto-sezioni nell'ordine in cui compaiono in `slides.org`.
     Aggiorna il testo introduttivo dello snippet.
   - **Criterio di accettazione:** nessun `@defer` nella sezione resource.
 
-- [ ] **7.13.6** [TESTO] — *resource... › "resource()" e "Quando usare quale funzione"*: mostrare `request` + `abortSignal` e correggere la tabella.
+- [x] **7.13.6** [TESTO] — *resource... › "resource()" e "Quando usare quale funzione"*: mostrare `request` + `abortSignal` e correggere la tabella.
   - **Problema:**
     - il testo parla di `request` reattivo ma nessuno snippet di `resource()` lo mostra;
     - nella tabella "Input principale"/"Reattività", `rxResource` risulta l'unica opzione per
@@ -689,7 +689,7 @@ procedura D16. Sotto-sezioni nell'ordine in cui compaiono in `slides.org`.
       Import: `@angular/core`, `@angular/core/rxjs-interop`, `@angular/common/http`.
   - **Criterio di accettazione:** tabella con 5 colonne; snippet verificato con D16.
 
-- [ ] **7.13.7** [TESTO] — *resource... › "rxResource()"*: rimuovere `inject()` dal loader.
+- [x] **7.13.7** [TESTO] — *resource... › "rxResource()"*: rimuovere `inject()` dal loader.
   - **Problema:** `inject(HttpClient)` dentro il `loader` viene eseguito fuori dall'injection
     context → errore runtime NG0203.
   - **Azione:** mostra lo snippet in una classe:
@@ -698,7 +698,7 @@ procedura D16. Sotto-sezioni nell'ordine in cui compaiono in `slides.org`.
     aggiungi `import { rxResource } from '@angular/core/rxjs-interop';`.
   - **Criterio di accettazione:** procedura D16.
 
-- [ ] **7.13.8** [TESTO] — *resource... › "httpResource()"*: correggere la descrizione.
+- [x] **7.13.8** [TESTO] — *resource... › "httpResource()"*: correggere la descrizione.
   - **Problema:** "forma specializzata di ~rxResource()~ ... si basa su Signal e Observable" è errato.
     `httpResource` è costruita su `resource()` e su `HttpClient`, quindi passa dagli interceptor.
     Restituisce un `HttpResourceRef` con i signal aggiuntivi `headers`, `statusCode`, `progress`.
@@ -707,7 +707,7 @@ procedura D16. Sotto-sezioni nell'ordine in cui compaiono in `slides.org`.
     allo snippet, con un tipo generico (`httpResource<Post>(...)`).
   - **Criterio di accettazione:** nessun riferimento a `rxResource` come base di `httpResource`.
 
-- [ ] **7.13.9** [TESTO] — *resource... › "Cos'è una ResourceRef" e "Caratteristiche di ResourceRef"*: correggere il modello dell'oggetto.
+- [x] **7.13.9** [TESTO] — *resource... › "Cos'è una ResourceRef" e "Caratteristiche di ResourceRef"*: correggere il modello dell'oggetto.
   - **Problema:**
     - "Questo oggetto è sia un ~Signal<T | undefined>~" è falso: in 19.x `ResourceRef` non è
       invocabile e il valore si legge con `.value()`;
