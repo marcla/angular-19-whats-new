@@ -22,7 +22,10 @@ Leggi il file di pianificazione indicato e individua il **primo task non complet
 Mostra all'utente:
 - Il numero e il titolo del task (es. "1.2 — resource/rxResource: sostituire `.replay()` con `.reload()`")
 - La fase di appartenenza
-- La classificazione: TESTO (`slides.org`) o CODICE (codebase Angular sotto `projects/`)
+- La classificazione: TESTO (`slides.org`), CODICE (codebase Angular sotto `projects/`) o MANUALE (git, README, `.docs/`, `.github/`, verifiche)
+- Il branch su cui va eseguito (campo **Branch** del task, se presente): chiedi all'utente di confermare di trovarsi su quel branch
+
+Se il task è marcato `[MANUALE]`: **non delegarlo**. Mostra all'utente l'azione e i comandi indicati nel task, insieme al criterio di accettazione, e aspetta che confermi di averlo eseguito prima di passare al task successivo.
 
 Aspetta la conferma dell'utente prima di procedere. Se vuole saltarlo o sceglierne un altro, rispetta la sua scelta.
 

@@ -81,6 +81,27 @@ Le categorie devono corrispondere agli agenti operativi effettivamente disponibi
 aggiungono agenti, aggiornare di conseguenza sia il piano sia
 `.github/agents/course-orchestrator.agent.md`).
 
+Tag disponibili:
+
+| Tag         | Esecutore                                  | Perimetro                                    |
+|-------------|--------------------------------------------|----------------------------------------------|
+| `[TESTO]`   | `course-text-editor`                       | solo `slides.org`                            |
+| `[CODICE]`  | `course-code-editor`                       | solo `projects/`                             |
+| `[MANUALE]` | sviluppatore (l'orchestratore non delega)  | git, README, `.docs/`, `.github/`, verifiche |
+
+Per i task `[MANUALE]` l'orchestratore mostra azione, comandi e criterio di accettazione e
+attende che lo sviluppatore confermi di averli eseguiti.
+
+### 4b. Campi di dettaglio (consigliati)
+
+Per piani che toccano più branch o richiedono verifiche precise, ogni task può avere sotto-punti
+indentati:
+
+- **Branch:** branch su cui eseguire il task (l'orchestratore lo mostra e chiede conferma).
+- **Problema:** cosa non va oggi, citando sezione e testo (non numeri di riga).
+- **Azione:** cosa fare, in modo sufficiente a delegare senza altro contesto.
+- **Criterio di accettazione:** come verificare il risultato (idealmente un comando).
+
 ### 5. Sezione "Note" finale
 
 Il file si chiude con una sezione `## Note` che esplicita eventuali vincoli non ricavabili dalla
