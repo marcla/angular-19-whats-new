@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 
 /**
- * - use an input to set quantity value
+ * - usare un campo input per impostare il valore della quantità
  */
 
 @Component({

@@ -1,5 +1,10 @@
 import { ChangeDetectionStrategy, Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 
+/**
+ * - convertire @Input in input.required() mantenendo il transform
+ * - sostituire ngOnChanges con valori derivati tramite computed()
+ */
+
 @Component({
   selector: 'app-account',
   imports: [],

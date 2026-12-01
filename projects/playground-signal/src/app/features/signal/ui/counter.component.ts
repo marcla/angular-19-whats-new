@@ -1,13 +1,13 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 /**
- * - add power counter
- * - add increment by 2
- * - add increment by 4
- * - add odd / event
- * - randomize initial value
- * - create a service
- * - add a setInterval
+ * - aggiungere il quadrato del contatore (power counter)
+ * - aggiungere un incremento di 2
+ * - aggiungere un incremento di 4
+ * - indicare se il valore è pari / dispari
+ * - rendere casuale il valore iniziale
+ * - spostare lo stato in un service
+ * - aggiornare il valore periodicamente con un setInterval
  */
 
 /* @Component({

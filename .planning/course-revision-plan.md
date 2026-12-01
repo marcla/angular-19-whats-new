@@ -825,7 +825,7 @@ Criterio comune ai task **c**: il commento `# - [[][Playground]] TODO: ...` è s
 
 ### 9.1 — Standalone (`standalone-components`)
 
-- [ ] **9.1.a** [CODICE] — *Playground › standalone-components*: creare un esempio basato su NgModule da migrare.
+- [x] **9.1.a** [CODICE] — *Playground › standalone-components*: creare un esempio basato su NgModule da migrare.
   - **Branch:** `main`.
   - **Azione:**
     - Crea `features/standalone-components/` con:
@@ -846,11 +846,11 @@ Criterio comune ai task **c**: il commento `# - [[][Playground]] TODO: ...` è s
 - [ ] **9.1.b** [CODICE] — *Playground › standalone-components*: soluzione.
   - **Branch:** `solutions`.
   - **Azione:** applica i 4 esercizi. `legacy.module.ts` va rimosso; nessun `standalone: true` esplicito (default v19).
-- [ ] **9.1.c** [TESTO] — *Componenti Standalone*: link `http://localhost:4200/standalone-components`.
+- [x] **9.1.c** [TESTO] — *Componenti Standalone*: link `http://localhost:4200/standalone-components`.
 
 ### 9.2 — Content Projection (`content-projection`)
 
-- [ ] **9.2.a** [CODICE] — *Playground › content-projection*: creare un componente card multi-slot.
+- [x] **9.2.a** [CODICE] — *Playground › content-projection*: creare un componente card multi-slot.
   - **Branch:** `main`.
   - **Azione:**
     - Crea `features/content-projection/` con `ui/card.component.ts`: tre `<ng-content>`, con
@@ -867,11 +867,11 @@ Criterio comune ai task **c**: il commento `# - [[][Playground]] TODO: ...` è s
       ```
 - [ ] **9.2.b** [CODICE] — *Playground › content-projection*: soluzione dei 3 esercizi.
   - **Branch:** `solutions`.
-- [ ] **9.2.c** [TESTO] — *Content Projection*: link `http://localhost:4200/content-projection`.
+- [x] **9.2.c** [TESTO] — *Content Projection*: link `http://localhost:4200/content-projection`.
 
 ### 9.3 — @let (`let-syntax`)
 
-- [ ] **9.3.a** [CODICE] — *Playground › let-syntax*: creare un template con espressioni ripetute.
+- [x] **9.3.a** [CODICE] — *Playground › let-syntax*: creare un template con espressioni ripetute.
   - **Branch:** `main`.
   - **Azione:**
     - Crea `features/let-syntax/` con un componente "riepilogo ordine". Il template deve:
@@ -889,11 +889,11 @@ Criterio comune ai task **c**: il commento `# - [[][Playground]] TODO: ...` è s
       ```
 - [ ] **9.3.b** [CODICE] — *Playground › let-syntax*: soluzione dei 3 esercizi.
   - **Branch:** `solutions`.
-- [ ] **9.3.c** [TESTO] — *Variabili nei Template (@let)*: link `http://localhost:4200/let-syntax`.
+- [x] **9.3.c** [TESTO] — *Variabili nei Template (@let)*: link `http://localhost:4200/let-syntax`.
 
 ### 9.4 — Template Literals (`template-literals`)
 
-- [ ] **9.4.a** [CODICE] — *Playground › template-literals*: creare un template con concatenazioni.
+- [x] **9.4.a** [CODICE] — *Playground › template-literals*: creare un template con concatenazioni.
   - **Branch:** `main`.
   - **Azione:**
     - Crea `features/template-literals/` con un componente "scheda utente". Il template deve contenere:
@@ -911,11 +911,11 @@ Criterio comune ai task **c**: il commento `# - [[][Playground]] TODO: ...` è s
       ```
 - [ ] **9.4.b** [CODICE] — *Playground › template-literals*: soluzione dei 3 esercizi.
   - **Branch:** `solutions`.
-- [ ] **9.4.c** [TESTO] — *Template Literals*: link `http://localhost:4200/template-literals`.
+- [x] **9.4.c** [TESTO] — *Template Literals*: link `http://localhost:4200/template-literals`.
 
 ### 9.5 — Model Inputs (`model-inputs`)
 
-- [ ] **9.5.a** [CODICE] — *Playground › model-inputs*: creare un componente con two-way binding tradizionale.
+- [x] **9.5.a** [CODICE] — *Playground › model-inputs*: creare un componente con two-way binding tradizionale.
   - **Branch:** `main`.
   - **Azione:**
     - Crea `features/model-inputs/` con:
@@ -935,11 +935,11 @@ Criterio comune ai task **c**: il commento `# - [[][Playground]] TODO: ...` è s
       ```
 - [ ] **9.5.b** [CODICE] — *Playground › model-inputs*: soluzione dei 4 esercizi.
   - **Branch:** `solutions`.
-- [ ] **9.5.c** [TESTO] — *Two-Way Binding (Model Inputs)*: link `http://localhost:4200/model-inputs`.
+- [x] **9.5.c** [TESTO] — *Two-Way Binding (Model Inputs)*: link `http://localhost:4200/model-inputs`.
 
 ### 9.6 — Content Queries (`content-queries`)
 
-- [ ] **9.6.a** [CODICE] — *Playground › content-queries*: creare un componente tabs con query decorator-based.
+- [x] **9.6.a** [CODICE] — *Playground › content-queries*: creare un componente tabs con query decorator-based.
   - **Branch:** `main`.
   - **Azione:**
     - Crea `features/content-queries/` con:
@@ -958,7 +958,7 @@ Criterio comune ai task **c**: il commento `# - [[][Playground]] TODO: ...` è s
       ```
 - [ ] **9.6.b** [CODICE] — *Playground › content-queries*: soluzione dei 3 esercizi.
   - **Branch:** `solutions`.
-- [ ] **9.6.c** [TESTO] — *Content Queries*: link `http://localhost:4200/content-queries`.
+- [x] **9.6.c** [TESTO] — *Content Queries*: link `http://localhost:4200/content-queries`.
 
 ---
 
@@ -966,7 +966,7 @@ Criterio comune ai task **c**: il commento `# - [[][Playground]] TODO: ...` è s
 
 Decisione D7. Per i task su `main` va poi ribasato `solutions` (vedi "Note").
 
-- [ ] **10.1** [CODICE] — *signal › counter (esercizi)*: correggere il testo degli esercizi.
+- [x] **10.1** [CODICE] — *signal › counter (esercizi)*: correggere il testo degli esercizi.
   - **Branch:** `main`.
   - **Problema:** in `features/signal/ui/counter.component.ts` il blocco esercizi è in inglese e
     contiene il refuso "odd / event".
@@ -995,7 +995,7 @@ Decisione D7. Per i task su `main` va poi ribasato `solutions` (vedi "Note").
     - `total = computed(() => this.price() * this.quantity())`.
   - **Criterio di accettazione:** modificando l'input cambiano quantità e totale; il prezzo cambia solo col pulsante.
 
-- [ ] **10.4** [CODICE] — *input-signal e lifecycle-hooks (esercizi)*: aggiungere il blocco esercizi mancante.
+- [x] **10.4** [CODICE] — *input-signal e lifecycle-hooks (esercizi)*: aggiungere il blocco esercizi mancante.
   - **Branch:** `main`.
   - **Problema:** le soluzioni esistono su `solutions`, ma su `main` mancano i blocchi `/** - ... */`.
   - **Azione:**

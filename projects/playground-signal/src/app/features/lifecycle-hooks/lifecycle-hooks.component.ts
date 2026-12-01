@@ -1,5 +1,10 @@
 import { Component, ElementRef, ViewChild } from '@angular/core';
 
+/**
+ * - sostituire ngAfterViewChecked e il flag scrollToBottom con afterRender()
+ * - valutare se afterNextRender() è sufficiente e perché
+ */
+
 @Component({
   imports: [],
   template: `

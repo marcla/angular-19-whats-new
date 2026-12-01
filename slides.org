@@ -5,7 +5,7 @@
 * Componenti Standalone (Novità dalla v14, stabile da v15)
 
 - [[https://v19.angular.dev/guide/components#using-components][Guida ufficiale Angular]]
-# - [[][Playground]] TODO: creare esempio in projects/playground-signal (feature "standalone-components")
+- [[http://localhost:4200/standalone-components][Playground]]
 
 Angular 14 ha introdotto in developer preview una nuova tipologia di componenti, le *standalone components*, diventate stabili con Angular 15: offrono un modo più semplice e modulare di sviluppare le applicazioni. Precede il range del corso (16→19), ma è inclusa come base per le sezioni successive.
 La principale differenza rispetto ai componenti tradizionali è che non necessitano di essere dichiarati all'interno di un modulo *NgModule*. Questo semplifica la struttura e il boilerplate del codice, rendendolo più leggibile e manutenibile.
@@ -670,7 +670,7 @@ export class TimerComponent {
 * Content Projection (<ng-content>) (fallback content dalla v18)
 
 - [[https://v19.angular.dev/guide/components/content-projection][Guida ufficiale Angular]]
-# - [[][Playground]] TODO: creare esempio in projects/playground-signal (feature "content-projection")
+- [[http://localhost:4200/content-projection][Playground]]
 
 ** Introduzione
 
@@ -845,7 +845,7 @@ senza renderli immediatamente visibili. Questo è utile per migliorare l'esperie
 * Variabili nei Template (@let) (Novità dalla v18.1, stabile da v19)
 
 - [[https://v19.angular.dev/guide/templates/variables#using-let][Guida ufficiale Angular]]
-# - [[][Playground]] TODO: creare esempio in projects/playground-signal (feature "let-syntax")
+- [[http://localhost:4200/let-syntax][Playground]]
 
 ** Introduzione
 
@@ -905,7 +905,7 @@ L'esempio usa il control flow ~@if~/~@else~, introdotto nella v17 come alternati
 
 - [[https://v19.angular.dev/guide/templates/expression-syntax][Guida ufficiale Angular]]
 - [[https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals][MDN]]
-# - [[][Playground]] TODO: creare esempio in projects/playground-signal (feature "template-literals")
+- [[http://localhost:4200/template-literals][Playground]]
 
 Dalla versione *Angular 19.2* puoi utilizzare i template literals (stringhe tra backtick con interpolazione ~${...}~) all'interno delle espressioni del template del componente. La guida ufficiale della v19 li elenca tra i valori letterali supportati, senza etichette di developer preview.
 
@@ -1245,7 +1245,7 @@ La transizione da ~@Input()~ a ~input()~ e da ~@Output()~ a ~output()~ rappresen
 * Two-Way Binding (Model Inputs) (Novità dalla v17.2, stabile da v19)
 
 - [[https://v19.angular.dev/guide/templates/two-way-binding][Guida ufficiale Angular]]
-# - [[][Playground]] TODO: creare esempio in projects/playground-signal (feature "model-inputs")
+- [[http://localhost:4200/model-inputs][Playground]]
 
 ** Introduzione
 Angular 17.2 introduce, in developer preview, una nuova funzionalità chiamata *Model Inputs*: la funzione ~model()~ sostituisce la coppia ~@Input() x~ + ~@Output() xChange~ che serviva per supportare il two-way binding ~[(x)]~ sui propri componenti. (Il two-way binding sui campi dei form con ~[(ngModel)]~ è un tema diverso e resta invariato.) La funzionalità diventa stabile a partire da Angular 19.
@@ -1469,7 +1469,7 @@ I ~Signal Queries~ rappresentano un'evoluzione che semplifica il codice e introd
 * Content Queries (contentChild / contentChildren) (Novità dalla v17.2, stabile da v19)
 
 - [[https://v19.angular.dev/guide/components/queries#content-queries][Guida ufficiale Angular]]
-# - [[][Playground]] TODO: creare esempio in projects/playground-signal (feature "content-queries")
+- [[http://localhost:4200/content-queries][Playground]]
 
 ** Introduzione
 Le *content queries* permettono di accedere a elementi o componenti proiettati all'interno di un componente utilizzando ~<ng-content>~. Angular fornisce due approcci per questo scopo: i decoratori ~@ContentChild~ e ~@ContentChildren~, e l'uso dei ~Signal Queries~ (introdotte in developer preview dalla v17.2 e diventate stabili dalla v19).

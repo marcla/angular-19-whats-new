@@ -16,6 +16,14 @@ import { FormsModule } from '@angular/forms';
 import { Observable } from 'rxjs';
 import { MovieDetail } from './movie.model';
 
+/**
+ * - abilitare la select dei film e collegarla a movieId
+ * - trasformare movieId in un model() e osservare il ricaricamento automatico
+ * - passare da resource() a rxResource() e poi a httpResource()
+ * - aggiungere un pulsante "Refresh film" che usa reload()
+ * - aggiungere un pulsante che incrementa il punteggio localmente con update()
+ */
+
 @Injectable()
 class OmdbService {
   #http = inject(HttpClient);
