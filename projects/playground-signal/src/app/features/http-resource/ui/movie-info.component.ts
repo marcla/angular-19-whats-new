@@ -7,8 +7,8 @@ import {
   Injectable,
   resource,
   ResourceRef,
+  model,
   ResourceStatus,
-  signal,
 } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 
@@ -61,17 +61,18 @@ class OmdbService {
   selector: 'app-movie-info',
   imports: [FormsModule],
   template: `
-    <!-- <p>
+    <p>
       <select name="movie-list" id="movie-list" [(ngModel)]="movieId">
         @for (option of movieOptions; track option.value) {
           <option [value]="option.value">{{ option.description }}</option>
         }
       </select>
-    </p> -->
+    </p>
 
     <p>
-      <!-- <button (click)="handleChangeMovie()" type="button">Cambia film</button> -->
-      <!-- <button (click)="handleChangeScore()" type="button">Incrementa punteggio</button> -->
+      <button (click)="handleChangeMovie()" type="button">Cambia film</button>
+      <button (click)="handleRefreshMovie()" type="button">Refresh film</button>
+      <button (click)="handleChangeScore()" type="button">Incrementa punteggio</button>
     </p>
 
     <div class="result">
@@ -104,10 +105,10 @@ export class MovieInfoComponent {
     { value: 'tt0112864', description: 'Die Hard with a Vengeance' },
   ];
 
-  // readonly movieId = model<string>(this.movieOptions[0].value);
-  readonly movieId = signal<string>(this.movieOptions[0].value);
+  readonly movieId = model<string>(this.movieOptions[0].value);
 
-  readonly movieResource = this.#omdb.getSearchMovieResource(this.movieId);
+  // Passaggi dell'esercizio: getSearchMovieResource → getSearchMovieRxResource → getSearchMovieHttpResource
+  readonly movieResource = this.#omdb.getSearchMovieHttpResource(this.movieId);
 
   effect = effect(() => {
     console.log({
@@ -120,18 +121,18 @@ export class MovieInfoComponent {
     });
   });
 
-  /* handleChangeMovie() {
+  handleChangeMovie() {
     this.movieId.set(this.movieOptions[1].value);
-  } */
+  }
 
-  /* handleChangeScore() {
-    this.movieResource.update((movie) => {
-      if (movie) {
-        const currentScore = Number(movie.Metascore);
-        movie.Metascore = String(currentScore + 1);
-      }
+  handleRefreshMovie() {
+    this.movieResource.reload();
+  }
 
-      return movie;
-    });
-  } */
+  handleChangeScore() {
+    // Restituisce un nuovo oggetto: mutare quello esistente non notificherebbe il cambiamento
+    this.movieResource.update((movie) =>
+      movie ? { ...movie, Metascore: String(Number(movie.Metascore) + 1) } : movie
+    );
+  }
 }

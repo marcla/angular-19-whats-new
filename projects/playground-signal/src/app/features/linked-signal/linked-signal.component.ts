@@ -1,4 +1,4 @@
-import { Component, effect, signal } from '@angular/core';
+import { Component, linkedSignal, signal } from '@angular/core';
 
 /**
  * - provare ad utilizzare computed() per risolvere il problema
@@ -56,16 +56,16 @@ export class LinkedSignalComponent {
   ];
 
   selectedCourse = signal<string | null>('BANANAS_10');
-  quantity = signal(0);
-
-  constructor() {
-    effect(() => {
-      const selectedCourse = this.selectedCourse();
-      const quantity = this.courses.find((c) => c.code === selectedCourse)?.defaultQuantity ?? 1;
-
-      this.quantity.set(quantity);
-    });
-  }
+  /**
+   * computed() non basta: è in sola lettura, quindi onQuantityChanged() non potrebbe modificarlo.
+   * linkedSignal() torna al valore di default quando cambia il prodotto, ma resta scrivibile.
+   * Con la forma estesa, se la selezione viene svuotata si mantiene la quantità precedente.
+   */
+  quantity = linkedSignal<string | null, number>({
+    source: this.selectedCourse,
+    computation: (courseCode, previous) =>
+      this.courses.find((c) => c.code === courseCode)?.defaultQuantity ?? previous?.value ?? 1,
+  });
 
   onQuantityChanged(quantity: string) {
     this.quantity.set(parseInt(quantity));

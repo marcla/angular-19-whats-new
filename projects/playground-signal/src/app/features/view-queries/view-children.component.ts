@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, QueryList, ViewChildren } from '@angular/core';
+import { afterNextRender, ChangeDetectionStrategy, Component, computed, viewChildren } from '@angular/core';
 import { TaskColumnComponent, TaskStoreService } from './ui/task-column.component';
 
 /**
@@ -16,27 +16,29 @@ import { TaskColumnComponent, TaskStoreService } from './ui/task-column.componen
     <app-task-column />
     <app-task-column />
     <app-task-column />
+
+    <p>Task totali: {{ totalCount() }}</p>
   `,
   styles: `
     :host {
       display: flex;
+      flex-wrap: wrap;
       gap: 16px;
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ViewChildrenComponent {
-  @ViewChildren(TaskStoreService) taskColumns!: QueryList<TaskStoreService>;
+  // Con read si ottiene il TaskStoreService di ciascuna colonna invece del componente
+  taskColumns = viewChildren(TaskColumnComponent, { read: TaskStoreService });
+
+  // Contatore globale: si aggiorna quando cambia il numero di task in una qualunque colonna
+  totalCount = computed(() => this.taskColumns().reduce((acc, column) => acc + column.count(), 0));
 
   constructor() {
-    console.log(`constructor()`, this.taskColumns);
-  }
-
-  ngOnInit(): void {
-    console.log(`ngOnInit()`, this.taskColumns);
-  }
-
-  ngAfterViewInit(): void {
-    console.log(`ngAfterViewInit()`, this.taskColumns);
+    // Ciclo sui risultati, una volta che la view è stata renderizzata
+    afterNextRender(() => {
+      this.taskColumns().forEach((column, index) => console.log(`colonna ${index + 1}:`, column.count()));
+    });
   }
 }
